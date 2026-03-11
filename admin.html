@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RemontPro Almaty — Калькулятор сметы</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue: #1a365d;
+    --blue-light: #2a4a7f;
+    --blue-muted: #e8eef6;
+    --gold: #c9963b;
+    --gold-light: #f0d9b5;
+    --gold-dark: #a67a28;
+    --gray: #f5f6f8;
+    --gray2: #e2e5ea;
+    --gray3: #9aa3b0;
+    --text: #1e2530;
+    --text-muted: #5c6578;
+    --green: #2d7a4f;
+    --green-light: #e6f4ec;
+    --red: #c0392b;
+    --red-light: #fdf0ef;
+    --shadow: 0 2px 8px rgba(26,54,93,0.10);
+    --shadow-lg: 0 6px 24px rgba(26,54,93,0.14);
+    --radius: 8px;
+    --radius-sm: 4px;
+  }
+  html { font-size: 14px; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #eef1f6;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--blue);
+    color: #fff;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-lg);
+  }
+  .header-logo { display: flex; align-items: center; gap: 10px; }
+  .header-logo .logo-mark {
+    background: var(--gold);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 5px 9px;
+    border-radius: var(--radius-sm);
+    letter-spacing: 0.5px;
+  }
+  .header-logo .logo-text { font-size: 15px; font-weight: 600; }
+  .header-logo .logo-sub { font-size: 11px; color: #a0b4cc; margin-left: 4px; font-weight: 400; }
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    border: none; transition: all 0.15s; white-space: nowrap;
+    font-family: inherit;
+  }
+  .btn-primary { background: var(--gold); color: #fff; }
+  .btn-primary:hover { background: var(--gold-dark); }
+  .btn-secondary { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+  .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+  .btn-outline { background: #fff; color: var(--blue); border: 1px solid var(--gray2); }
+  .btn-outline:hover { border-color: var(--blue); background: var(--blue-muted); }
+  .btn-danger { background: var(--red-light); color: var(--red); border: 1px solid #f1c0bb; }
+  .btn-danger:hover { background: #fae0de; }
+  .btn-sm { padding: 5px 12px; font-size: 12px; }
+  .btn-xs { padding: 3px 8px; font-size: 11px; }
+
+  /* LAYOUT */
+  .layout {
+    display: flex;
+    gap: 20px;
+    padding: 20px 24px;
+    max-width: 1600px;
+    margin: 0 auto;
+    align-items: flex-start;
+  }
+  .main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .side-col { width: 310px; flex-shrink: 0; position: sticky; top: 76px; display: flex; flex-direction: column; gap: 12px; }
+
+  /* CARDS */
+  .card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--gray2);
+    background: #fafbfc;
+    cursor: pointer;
+    user-select: none;
+  }
+  .card-header h3 {
+    font-size: 14px; font-weight: 600; color: var(--blue);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-header .chevron { transition: transform 0.2s; color: var(--gray3); }
+  .card-header.collapsed .chevron { transform: rotate(-90deg); }
+  .card-body { padding: 18px; }
+  .card-body.hidden { display: none; }
+
+  /* FORM GRID */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 14px;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group.span2 { grid-column: span 2; }
+  .form-group.span-all { grid-column: 1 / -1; }
+  label { font-size: 12px; font-weight: 500; color: var(--text-muted); }
+  input[type=text], input[type=number], input[type=tel], input[type=date], select {
+    padding: 8px 10px;
+    border: 1px solid var(--gray2);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--blue-light);
+    box-shadow: 0 0 0 3px rgba(26,54,93,0.07);
+  }
+  input[type=number] { -moz-appearance: textfield; }
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+  /* Housing toggle */
+  .toggle-group { display: flex; border: 1px solid var(--gray2); border-radius: var(--radius-sm); overflow: hidden; height: 36px; }
+  .toggle-group input[type=radio] { display: none; }
+  .toggle-group label {
+    flex: 1; text-align: center; padding: 0 12px; line-height: 34px;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer; color: var(--text-muted);
+    background: #fff; transition: all 0.15s;
+    border: none;
+  }
+  .toggle-group input[type=radio]:checked + label {
+    background: var(--blue); color: #fff;
+  }
+
+  /* Package radio */
+  .package-group { display: flex; gap: 8px; }
+  .package-option input[type=radio] { display: none; }
+  .package-option label {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 10px 18px; border: 2px solid var(--gray2);
+    border-radius: var(--radius-sm); cursor: pointer;
+    transition: all 0.15s; font-size: 12px; font-weight: 500;
+    color: var(--text-muted); background: #fff;
+    white-space: nowrap;
+  }
+  .package-option label .pkg-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .package-option label .pkg-price { font-size: 11px; color: var(--gold-dark); font-weight: 600; margin-top: 2px; }
+  .package-option input[type=radio]:checked + label {
+    border-color: var(--gold); background: #fff9f0;
+  }
+
+  /* ROOMS */
+  .rooms-list { display: flex; flex-direction: column; gap: 10px; }
+  .room-card { border: 1px solid var(--gray2); border-radius: var(--radius-sm); overflow: hidden; }
+  .room-card-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 14px; background: var(--blue-muted);
+    border-bottom: 1px solid var(--gray2);
+  }
+  .room-card-header input.room-name {
+    font-weight: 600; font-size: 13px; color: var(--blue);
+    border: none; background: transparent; padding: 0; flex: 1;
+    box-shadow: none;
+  }
+  .room-card-header input.room-name:focus { outline: 1px dashed var(--gold); border-radius: 2px; }
+  .room-card-body { padding: 12px 14px; }
+  .room-fields { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .room-field { display: flex; flex-direction: column; gap: 4px; }
+  .room-field label { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+  .room-field input { padding: 6px 8px; font-size: 12px; }
+  .room-area-calc { font-size: 11px; color: var(--text-muted); margin-top: 8px; }
+  .room-area-calc span { color: var(--blue); font-weight: 600; }
+  .add-room-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+
+  /* ESTIMATE TABLE */
+  .category-block { margin-bottom: 6px; }
+  .category-header {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 14px; background: var(--blue);
+    color: #fff; font-size: 13px; font-weight: 600;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    cursor: pointer; user-select: none;
+  }
+  .category-header .cat-total { margin-left: auto; font-size: 12px; opacity: 0.9; font-weight: 500; }
+  .category-header .cat-chevron { transition: transform 0.2s; flex-shrink: 0; }
+  .category-header.collapsed .cat-chevron { transform: rotate(-90deg); }
+  .category-body { border: 1px solid var(--gray2); border-top: none; border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+  .category-body.hidden { display: none; }
+
+  .est-table { width: 100%; border-collapse: collapse; }
+  .est-table th {
+    text-align: left; font-size: 11px; font-weight: 600;
+    color: var(--text-muted); text-transform: uppercase;
+    letter-spacing: 0.4px; padding: 8px 10px;
+    background: #fafbfc; border-bottom: 1px solid var(--gray2);
+    white-space: nowrap;
+  }
+  .est-table td { padding: 5px 10px; border-bottom: 1px solid #f0f1f4; vertical-align: middle; }
+  .est-table tr:last-child td { border-bottom: none; }
+  .est-table tr:hover td { background: #fafbff; }
+  .est-table tr.row-off td { opacity: 0.38; }
+  .est-table tr.row-off .row-total { color: var(--gray3); }
+
+  .td-check { width: 32px; text-align: center; }
+  .td-name { min-width: 200px; font-size: 13px; }
+  .td-unit { width: 60px; font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+  .td-qty { width: 90px; }
+  .td-price { width: 110px; }
+  .td-total { width: 120px; text-align: right; font-weight: 600; }
+  .td-del { width: 32px; }
+
+  .qty-input, .price-input {
+    padding: 5px 7px; font-size: 12px; text-align: right;
+    border: 1px solid transparent; background: transparent;
+    border-radius: var(--radius-sm); transition: all 0.15s;
+    width: 100%; font-family: inherit;
+  }
+  .qty-input:focus, .price-input:focus {
+    border-color: var(--blue-light); background: #fff;
+    box-shadow: 0 0 0 2px rgba(26,54,93,0.07); outline: none;
+  }
+  .qty-input:hover, .price-input:hover { border-color: var(--gray2); }
+
+  input[type=checkbox].row-check { width: 15px; height: 15px; accent-color: var(--blue); cursor: pointer; }
+  .row-total { color: var(--blue); }
+  .cat-add-row { padding: 6px 10px; border-top: 1px dashed var(--gray2); }
+  .row-del-btn {
+    background: none; border: none; cursor: pointer; color: var(--gray3);
+    padding: 4px 6px; border-radius: 3px; font-size: 13px; line-height: 1;
+    transition: color 0.15s;
+  }
+  .row-del-btn:hover { color: var(--red); }
+
+  /* QUICK FILL BAR */
+  .quick-fill-bar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 18px; background: #fffbf3;
+    border-bottom: 1px solid #f0d9b5; flex-wrap: wrap;
+  }
+  .quick-fill-bar span { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+  /* SUMMARY */
+  .summary-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow-lg); overflow: hidden; }
+  .summary-header { background: var(--blue); color: #fff; padding: 13px 16px; font-size: 14px; font-weight: 600; }
+  .summary-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 7px; }
+  .sum-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; gap: 8px; }
+  .sum-row.cat-row { color: var(--text-muted); font-size: 12px; }
+  .sum-row.works-total { font-weight: 700; font-size: 15px; color: var(--blue); border-top: 2px solid var(--blue); padding-top: 8px; margin-top: 2px; }
+  .sum-grand { font-weight: 700; font-size: 16px; color: var(--gold-dark); padding: 10px 16px; background: #fff9f0; border-top: 2px solid var(--gold); margin: 4px -16px 0; }
+  .sum-divider { height: 1px; background: var(--gray2); }
+
+  .mat-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .mat-row .mat-label { font-size: 12px; color: var(--text-muted); }
+  .mat-controls { display: flex; gap: 4px; align-items: center; }
+  .mat-controls input { width: 70px; font-size: 12px; padding: 4px 6px; text-align: right; }
+  .mat-pct-sym { font-size: 11px; color: var(--text-muted); }
+
+  .pkg-compare { border-radius: var(--radius-sm); padding: 9px 11px; font-size: 12px; }
+  .pkg-compare.ok { background: var(--green-light); color: var(--green); }
+  .pkg-compare.warn { background: #fff8e6; color: #8a6400; }
+  .pkg-compare.over { background: var(--red-light); color: var(--red); }
+  .cmp-title { font-weight: 600; margin-bottom: 2px; }
+
+  .margin-wrap { margin-top: 4px; }
+  .margin-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+  .margin-bar { height: 6px; background: var(--gray2); border-radius: 3px; overflow: hidden; }
+  .margin-fill { height: 100%; border-radius: 3px; transition: width 0.3s, background 0.3s; }
+
+  /* SAVED */
+  .saved-list { display: flex; flex-direction: column; gap: 6px; }
+  .saved-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 12px; border: 1px solid var(--gray2);
+    border-radius: var(--radius-sm); font-size: 12px; transition: border-color 0.15s;
+  }
+  .saved-item:hover { border-color: var(--blue-light); background: var(--blue-muted); }
+  .saved-name { font-weight: 500; color: var(--blue); flex: 1; cursor: pointer; }
+  .saved-meta { color: var(--text-muted); font-size: 11px; flex-shrink: 0; }
+
+  /* SECTION BADGE */
+  .section-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--gold); color: #fff; font-size: 11px; font-weight: 700; flex-shrink: 0;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--blue); color: #fff; padding: 11px 18px;
+    border-radius: var(--radius-sm); font-size: 13px; font-weight: 500;
+    box-shadow: var(--shadow-lg); z-index: 9999;
+    transform: translateY(60px); opacity: 0; transition: all 0.25s;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.success { background: var(--green); }
+  .toast.error { background: var(--red); }
+
+  /* TABLE SCROLL */
+  .table-wrap { overflow-x: auto; }
+
+  /* PRINT */
+  @media print {
+    body { background: #fff; font-size: 11pt; color: #000; }
+    .header, .side-col, .quick-fill-bar,
+    .btn, .add-room-bar, .cat-add-row, .td-check, .td-del,
+    .row-off, .toast, .no-print { display: none !important; }
+    .layout { display: block; padding: 0; }
+    .main-col { gap: 12px; }
+    .card { box-shadow: none; border: 1px solid #ccc; }
+    .card-body.hidden { display: block !important; }
+    .category-body.hidden { display: block !important; }
+    .est-table th, .est-table td { padding: 4px 8px; font-size: 10pt; }
+    .print-header { display: block !important; }
+    .signature-block { display: flex !important; }
+    .card-header { background: #eee !important; color: #000 !important; }
+    .category-header { background: #ddd !important; color: #000 !important; page-break-after: avoid; }
+  }
+
+  /* PRINT HEADER */
+  .print-header { display: none; margin-bottom: 20px; }
+  .print-header h1 { font-size: 20pt; color: var(--blue); }
+  .print-header .ph-meta { font-size: 10pt; color: #555; margin-top: 3px; }
+  .print-header .ph-title { font-size: 14pt; font-weight: 700; margin-top: 14px; }
+  .print-header hr { margin: 10px 0; border: none; border-top: 1px solid #ccc; }
+
+  .signature-block { display: none; margin-top: 50px; gap: 80px; }
+  .sig-line { border-top: 1px solid #000; padding-top: 6px; font-size: 10pt; min-width: 220px; color: #333; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .layout { flex-direction: column; }
+    .side-col { width: 100%; position: static; flex-direction: row; flex-wrap: wrap; }
+    .side-col > * { flex: 1; min-width: 280px; }
+  }
+  @media (max-width: 700px) {
+    .layout { padding: 10px; }
+    .header { padding: 0 12px; }
+    .header-logo .logo-sub { display: none; }
+    .form-grid { grid-template-columns: 1fr 1fr; }
+    .room-fields { grid-template-columns: repeat(3, 1fr); }
+    .package-group { flex-direction: column; }
+  }
+
+  /* ═══════════════════════════════
+     TAB NAV
+  ═══════════════════════════════ */
+  .tab-nav {
+    background: var(--blue);
+    border-bottom: 3px solid var(--gold);
+    display: flex;
+    padding: 0 24px;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .tab-nav::-webkit-scrollbar { height: 3px; }
+  .tab-btn {
+    display: flex; align-items: center; gap: 7px;
+    padding: 0 20px; height: 44px;
+    color: rgba(255,255,255,0.65);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer; border: none; background: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap; font-family: inherit;
+  }
+  .tab-btn:hover { color: rgba(255,255,255,0.9); }
+  .tab-btn.active { color: #fff; border-bottom-color: var(--gold); }
+  .tab-btn .tab-count {
+    background: rgba(255,255,255,0.18);
+    color: rgba(255,255,255,0.8);
+    font-size: 11px; font-weight: 600;
+    padding: 2px 7px; border-radius: 10px;
+  }
+  .tab-btn.active .tab-count { background: var(--gold); color: #fff; }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  /* ═══════════════════════════════
+     CRM SHARED
+  ═══════════════════════════════ */
+  .crm-wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 24px;
+  }
+  .crm-toolbar {
+    display: flex; gap: 10px; align-items: center;
+    flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .crm-toolbar .spacer { flex: 1; }
+  .crm-search {
+    padding: 7px 12px;
+    border: 1px solid var(--gray2);
+    border-radius: var(--radius-sm);
+    font-size: 13px; font-family: inherit;
+    color: var(--text); background: #fff;
+    width: 220px;
+  }
+  .crm-search:focus { outline: none; border-color: var(--blue-light); box-shadow: 0 0 0 3px rgba(26,54,93,0.07); }
+  .crm-filter {
+    padding: 7px 10px;
+    border: 1px solid var(--gray2);
+    border-radius: var(--radius-sm);
+    font-size: 13px; font-family: inherit;
+    color: var(--text); background: #fff;
+  }
+  .crm-filter:focus { outline: none; border-color: var(--blue-light); }
+  .crm-stats {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .crm-stat {
+    background: #fff; border-radius: var(--radius-sm);
+    padding: 8px 14px; font-size: 12px; color: var(--text-muted);
+    box-shadow: var(--shadow); display: flex; align-items: center; gap: 6px;
+  }
+  .crm-stat strong { color: var(--text); font-size: 16px; font-weight: 700; }
+
+  /* TABLE */
+  .crm-table-wrap { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  .crm-table { width: 100%; border-collapse: collapse; min-width: 700px; }
+  .crm-table thead th {
+    text-align: left; padding: 10px 14px;
+    font-size: 11px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.4px; color: var(--text-muted);
+    background: #fafbfc; border-bottom: 1px solid var(--gray2);
+    white-space: nowrap;
+  }
+  .crm-table tbody tr { cursor: pointer; transition: background 0.1s; }
+  .crm-table tbody tr:hover td { background: #f5f8ff; }
+  .crm-table tbody td {
+    padding: 9px 14px; border-bottom: 1px solid #f0f1f4;
+    font-size: 13px; vertical-align: middle;
+  }
+  .crm-table tbody tr:last-child td { border-bottom: none; }
+
+  /* BADGE */
+  .badge {
+    display: inline-block; padding: 2px 9px;
+    border-radius: 12px; font-size: 11px; font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-blue    { background: #dbeafe; color: #1d4ed8; }
+  .badge-orange  { background: #fef3c7; color: #b45309; }
+  .badge-purple  { background: #ede9fe; color: #6d28d9; }
+  .badge-gold    { background: var(--gold-light); color: var(--gold-dark); }
+  .badge-green   { background: var(--green-light); color: var(--green); }
+  .badge-dkgreen { background: #d1fae5; color: #065f46; }
+  .badge-red     { background: var(--red-light); color: var(--red); }
+  .badge-gray    { background: var(--gray2); color: var(--text-muted); }
+
+  /* TAGS */
+  .tag {
+    display: inline-block; padding: 2px 8px;
+    background: var(--blue-muted); color: var(--blue);
+    border-radius: 10px; font-size: 11px; font-weight: 500; margin: 2px 2px 2px 0;
+  }
+
+  /* STARS */
+  .stars { color: #f59e0b; letter-spacing: 1px; font-size: 14px; }
+  .stars .empty { color: var(--gray2); }
+
+  /* INLINE FORM */
+  .crm-form-wrap {
+    background: var(--blue-muted); border-radius: var(--radius);
+    padding: 20px; margin-bottom: 16px;
+    border: 1px solid var(--gray2);
+  }
+  .crm-form-title { font-size: 14px; font-weight: 600; color: var(--blue); margin-bottom: 14px; }
+  .crm-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .crm-form-grid .span2 { grid-column: span 2; }
+  .crm-form-grid .span3 { grid-column: span 3; }
+  .crm-form-actions { display: flex; gap: 8px; margin-top: 14px; }
+
+  /* MULTISELECT CHECKBOXES */
+  .multi-check-wrap {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    padding: 8px; border: 1px solid var(--gray2);
+    border-radius: var(--radius-sm); background: #fff;
+    min-height: 40px;
+  }
+  .multi-check-wrap label {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 500; color: var(--text);
+    cursor: pointer; padding: 2px 4px;
+    border-radius: 3px;
+  }
+  .multi-check-wrap input[type=checkbox] { accent-color: var(--blue); width: 13px; height: 13px; }
+
+  /* STAR RATING INPUT */
+  .star-input { display: flex; gap: 2px; align-items: center; }
+  .star-input span {
+    font-size: 20px; cursor: pointer; color: var(--gray2);
+    transition: color 0.1s; line-height: 1;
+    user-select: none;
+  }
+  .star-input span.active { color: #f59e0b; }
+
+  /* EMPTY STATE */
+  .crm-empty {
+    text-align: center; padding: 48px 20px;
+    color: var(--text-muted); font-size: 14px;
+  }
+  .crm-empty .crm-empty-icon { font-size: 40px; margin-bottom: 10px; opacity: 0.4; }
+
+  /* EXPAND ROW */
+  .crm-table tbody tr.expanded td { background: #f0f5ff; }
+  .crm-expand-row td { padding: 0 !important; }
+  .crm-expand-inner {
+    padding: 16px 20px;
+    background: #f8faff;
+    border-top: 1px solid var(--gray2);
+  }
+
+  /* CHECKBOX WA */
+  .wa-row { display: flex; align-items: center; gap: 8px; }
+  .wa-row label { font-size: 12px; color: var(--text-muted); margin: 0; }
+  .wa-row input[type=checkbox] { accent-color: var(--blue); width: 14px; height: 14px; }
+
+  /* RESPONSIVE CRM */
+  @media (max-width: 900px) {
+    .crm-wrap { padding: 12px; }
+    .crm-search { width: 160px; }
+    .tab-btn { padding: 0 14px; font-size: 12px; }
+  }
+  @media (max-width: 700px) {
+    .crm-form-grid { grid-template-columns: 1fr 1fr; }
+    .crm-form-grid .span2, .crm-form-grid .span3 { grid-column: span 2; }
+  }
+
+  /* PRINT */
+  @media print {
+    .tab-nav { display: none !important; }
+    .tab-pane { display: none !important; }
+    .tab-pane.active { display: block !important; }
+    .crm-form-wrap, .crm-toolbar .btn, .btn { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TAB NAV (inserted after header in DOM flow) -->
+<!-- actual nav rendered after header below -->
+
+<!-- PRINT HEADER -->
+<div class="print-header" id="printHeader">
+  <h1>RemontPro Almaty</h1>
+  <div class="ph-meta">Алматы, ул. Абая 10 &nbsp;|&nbsp; +7 (727) 123-45-67 &nbsp;|&nbsp; remont-almaty.kz</div>
+  <hr>
+  <div class="ph-title" id="phTitle">Предварительная смета на ремонтные работы</div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-logo">
+    <div class="logo-mark">RP</div>
+    <div>
+      <span class="logo-text">RemontPro</span>
+      <span class="logo-sub">Almaty — Калькулятор смет</span>
+    </div>
+  </div>
+  <div class="header-actions" id="estimateActions">
+    <button class="btn btn-secondary btn-sm" onclick="newEstimate()">+ Новая смета</button>
+    <button class="btn btn-secondary btn-sm" onclick="saveEstimate()">&#128190; Сохранить</button>
+    <button class="btn btn-secondary btn-sm" onclick="copyToClipboard()">&#128203; Копировать</button>
+    <button class="btn btn-primary btn-sm" onclick="window.print()">&#128424; Печать / PDF</button>
+  </div>
+</div>
+
+<!-- TAB NAVIGATION -->
+<nav class="tab-nav" id="tabNav">
+  <button class="tab-btn active" onclick="switchTab('smety',this)" id="tabBtnSmety">
+    &#128221; Сметы
+  </button>
+  <button class="tab-btn" onclick="switchTab('clients',this)" id="tabBtnClients">
+    &#128100; Клиенты
+    <span class="tab-count" id="tcClients">0</span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('contractors',this)" id="tabBtnContractors">
+    &#128296; Подрядчики
+    <span class="tab-count" id="tcContractors">0</span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('suppliers',this)" id="tabBtnSuppliers">
+    &#127968; Поставщики
+    <span class="tab-count" id="tcSuppliers">0</span>
+  </button>
+</nav>
+
+<!-- ═══ TAB: СМЕТЫ ═══ -->
+<div class="tab-pane active" id="paneSmety">
+
+<div class="layout">
+  <div class="main-col">
+
+    <!-- CLIENT INFO -->
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <h3><span class="section-badge">1</span> Информация о клиенте</h3>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body" id="clientBody">
+        <div class="form-grid">
+          <div class="form-group span2">
+            <label>Имя клиента</label>
+            <input type="text" id="clientName" placeholder="Иванов Иван Иванович" oninput="updateSummary()">
+          </div>
+          <div class="form-group">
+            <label>Телефон</label>
+            <input type="tel" id="clientPhone" placeholder="+7 (___) ___-__-__" oninput="phoneFormat(this)">
+          </div>
+          <div class="form-group span2">
+            <label>Адрес объекта</label>
+            <input type="text" id="clientAddress" placeholder="мкр. Мамыр, ул. Яссауи 12, кв. 25" oninput="updateSummary()">
+          </div>
+          <div class="form-group">
+            <label>Площадь квартиры (м²)</label>
+            <input type="number" id="totalArea" placeholder="65" min="1" oninput="updateSummary()">
+          </div>
+          <div class="form-group">
+            <label>Количество комнат</label>
+            <select id="roomCount" onchange="updateSummary()">
+              <option value="1">1 комната</option>
+              <option value="2">2 комнаты</option>
+              <option value="3" selected>3 комнаты</option>
+              <option value="4">4 комнаты</option>
+              <option value="5">5+ комнат</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Тип жилья</label>
+            <div class="toggle-group">
+              <input type="radio" name="housingType" id="htNew" value="new" checked>
+              <label for="htNew">Новостройка</label>
+              <input type="radio" name="housingType" id="htSec" value="secondary">
+              <label for="htSec">Вторичка</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Дата составления</label>
+            <input type="date" id="estimateDate">
+          </div>
+          <div class="form-group span-all">
+            <label>Пакет ремонта</label>
+            <div class="package-group">
+              <div class="package-option">
+                <input type="radio" name="pkg" id="pkgStd" value="std" checked onchange="onPkgChange()">
+                <label for="pkgStd">
+                  <span class="pkg-name">Стандарт</span>
+                  <span class="pkg-price">90 000 ₸/м²</span>
+                </label>
+              </div>
+              <div class="package-option">
+                <input type="radio" name="pkg" id="pkgComfort" value="comfort" onchange="onPkgChange()">
+                <label for="pkgComfort">
+                  <span class="pkg-name">Комфорт</span>
+                  <span class="pkg-price">110 000 ₸/м²</span>
+                </label>
+              </div>
+              <div class="package-option">
+                <input type="radio" name="pkg" id="pkgComfortP" value="comfortplus" onchange="onPkgChange()">
+                <label for="pkgComfortP">
+                  <span class="pkg-name">Комфорт+</span>
+                  <span class="pkg-price">130 000 ₸/м²</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROOMS -->
+    <div class="card">
+      <div class="card-header" onclick="toggleCard(this)">
+        <h3><span class="section-badge">2</span> Помещения</h3>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="rooms-list" id="roomsList">
+          <div style="color:var(--text-muted);font-size:12px;text-align:center;padding:16px">Добавьте помещения для расчёта</div>
+        </div>
+        <div class="add-room-bar no-print">
+          <span style="font-size:12px;color:var(--text-muted);font-weight:500">Добавить:</span>
+          <button class="btn btn-outline btn-sm" onclick="addRoom('Гостиная')">Гостиная</button>
+          <button class="btn btn-outline btn-sm" onclick="addRoom('Спальня')">Спальня</button>
+          <button class="btn btn-outline btn-sm" onclick="addRoom('Детская')">Детская</button>
+          <button class="btn btn-outline btn-sm" onclick="addRoom('Кухня')">Кухня</button>
+          <button class="btn btn-outline btn-sm" onclick="addRoom('Ванная')">Ванная</button>
+          <button class="btn btn-outline btn-sm" onclick="addRoom('Туалет')">Туалет</button>
+          <button class="btn btn-outline btn-sm" onclick="addRoom('Коридор')">Коридор</button>
+          <button class="btn btn-outline btn-sm" onclick="addRoom('Балкон')">Балкон</button>
+          <button class="btn btn-outline btn-sm" onclick="addRoom('Кладовая')">Кладовая</button>
+          <button class="btn btn-outline btn-sm" onclick="addRoom('Помещение')">+ Своё название</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESTIMATE -->
+    <div class="card">
+      <div class="card-header" style="cursor:default">
+        <h3><span class="section-badge">3</span> Смета работ</h3>
+        <div style="display:flex;gap:8px;" class="no-print">
+          <button class="btn btn-outline btn-sm" onclick="checkAll(true)">Вкл. все</button>
+          <button class="btn btn-outline btn-sm" onclick="checkAll(false)">Выкл. все</button>
+        </div>
+      </div>
+      <div class="quick-fill-bar no-print">
+        <span>Быстрое заполнение:</span>
+        <button class="btn btn-outline btn-sm" onclick="quickFill('std')">&#9889; Стандарт</button>
+        <button class="btn btn-outline btn-sm" onclick="quickFill('comfort')">&#9889; Комфорт</button>
+        <button class="btn btn-outline btn-sm" onclick="quickFill('comfortplus')">&#9889; Комфорт+</button>
+        <button class="btn btn-danger btn-sm" onclick="clearAll()">&#10005; Очистить</button>
+      </div>
+      <div style="padding:12px">
+        <div id="estimateContainer"></div>
+        <div style="margin-top:10px" class="no-print">
+          <button class="btn btn-outline btn-sm" onclick="addCustomCategory()">+ Добавить категорию</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIGNATURE (print only) -->
+    <div class="signature-block" id="signatureBlock">
+      <div class="sig-line">Заказчик: _________________________________</div>
+      <div class="sig-line">Исполнитель: ______________________________</div>
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="side-col">
+
+    <div class="summary-card">
+      <div class="summary-header">&#128203; Итог сметы</div>
+      <div class="summary-body" id="summaryBody">
+        <div style="color:var(--text-muted);font-size:12px;text-align:center;padding:20px 0">
+          Введите данные и заполните смету
+        </div>
+      </div>
+    </div>
+
+    <div class="card no-print">
+      <div class="card-header" onclick="toggleCard(this)">
+        <h3>Сохранённые сметы</h3>
+        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="card-body" style="padding:12px">
+        <div class="saved-list" id="savedList"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /paneSmety -->
+
+<!-- ═══ TAB: КЛИЕНТЫ ═══ -->
+<div class="tab-pane" id="paneClients">
+<div class="crm-wrap">
+
+  <div class="crm-toolbar">
+    <button class="btn btn-primary btn-sm" onclick="openClientForm()">+ Добавить клиента</button>
+    <div class="spacer"></div>
+    <select class="crm-filter" id="clientStatusFilter" onchange="renderClientsTable()">
+      <option value="">Все статусы</option>
+      <option>Новый</option>
+      <option>Замер назначен</option>
+      <option>Смета отправлена</option>
+      <option>Договор</option>
+      <option>В работе</option>
+      <option>Завершён</option>
+      <option>Отказ</option>
+    </select>
+    <input class="crm-search" type="text" placeholder="Поиск по имени / тел." id="clientSearch" oninput="renderClientsTable()">
+  </div>
+
+  <div class="crm-stats" id="clientStats"></div>
+
+  <!-- FORM -->
+  <div class="crm-form-wrap" id="clientFormWrap" style="display:none">
+    <div class="crm-form-title" id="clientFormTitle">Новый клиент</div>
+    <div class="crm-form-grid">
+      <div class="form-group span2">
+        <label>ФИО *</label>
+        <input type="text" id="cf_name" placeholder="Иванов Иван Иванович">
+      </div>
+      <div class="form-group">
+        <label>Телефон *</label>
+        <input type="tel" id="cf_phone" placeholder="+7 (___) ___-__-__" oninput="phoneFormat(this)">
+      </div>
+      <div class="form-group">
+        <label>WhatsApp</label>
+        <div class="wa-row">
+          <input type="tel" id="cf_wa" placeholder="+7 (___) ___-__-__" oninput="phoneFormat(this)">
+        </div>
+        <div class="wa-row" style="margin-top:5px">
+          <input type="checkbox" id="cf_wa_same" onchange="waSync()">
+          <label for="cf_wa_same">Совпадает с телефоном</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="text" id="cf_email" placeholder="example@mail.com">
+      </div>
+      <div class="form-group span2">
+        <label>Адрес объекта</label>
+        <input type="text" id="cf_address" placeholder="мкр. Мамыр, ул. Яссауи 12, кв. 25">
+      </div>
+      <div class="form-group">
+        <label>Площадь (м²)</label>
+        <input type="number" id="cf_area" placeholder="65" min="1">
+      </div>
+      <div class="form-group">
+        <label>Тип жилья</label>
+        <select id="cf_housing">
+          <option value="">—</option>
+          <option>Новостройка</option>
+          <option>Вторичка</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Пакет</label>
+        <select id="cf_pkg">
+          <option value="">—</option>
+          <option>Стандарт</option>
+          <option>Комфорт</option>
+          <option>Комфорт+</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Статус</label>
+        <select id="cf_status">
+          <option>Новый</option>
+          <option>Замер назначен</option>
+          <option>Смета отправлена</option>
+          <option>Договор</option>
+          <option>В работе</option>
+          <option>Завершён</option>
+          <option>Отказ</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Источник</label>
+        <select id="cf_source">
+          <option value="">—</option>
+          <option>Instagram</option>
+          <option>Google</option>
+          <option>2ГИС</option>
+          <option>WhatsApp</option>
+          <option>Рекомендация</option>
+          <option>Другое</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Дата обращения</label>
+        <input type="date" id="cf_date">
+      </div>
+      <div class="form-group span3">
+        <label>Примечание</label>
+        <input type="text" id="cf_note" placeholder="Любые заметки...">
+      </div>
+    </div>
+    <div class="crm-form-actions">
+      <button class="btn btn-primary btn-sm" onclick="saveClient()">Сохранить</button>
+      <button class="btn btn-outline btn-sm" onclick="closeClientForm()">Отмена</button>
+      <button class="btn btn-danger btn-sm" id="clientDeleteBtn" style="display:none;margin-left:auto" onclick="deleteClient()">Удалить клиента</button>
+    </div>
+  </div>
+
+  <div class="crm-table-wrap">
+    <div style="overflow-x:auto">
+      <table class="crm-table" id="clientsTable">
+        <thead>
+          <tr>
+            <th>ФИО</th>
+            <th>Телефон</th>
+            <th>Адрес</th>
+            <th>Площадь</th>
+            <th>Пакет</th>
+            <th>Статус</th>
+            <th>Дата</th>
+            <th style="width:40px"></th>
+          </tr>
+        </thead>
+        <tbody id="clientsTbody"></tbody>
+      </table>
+    </div>
+    <div id="clientsEmpty" class="crm-empty" style="display:none">
+      <div class="crm-empty-icon">👤</div>
+      Нет клиентов. Нажмите «Добавить клиента» чтобы начать.
+    </div>
+  </div>
+
+</div>
+</div><!-- /paneClients -->
+
+<!-- ═══ TAB: ПОДРЯДЧИКИ ═══ -->
+<div class="tab-pane" id="paneContractors">
+<div class="crm-wrap">
+
+  <div class="crm-toolbar">
+    <button class="btn btn-primary btn-sm" onclick="openContractorForm()">+ Добавить подрядчика</button>
+    <div class="spacer"></div>
+    <select class="crm-filter" id="contractorSpecFilter" onchange="renderContractorsTable()">
+      <option value="">Все специализации</option>
+      <option>Электрика</option><option>Сантехника</option>
+      <option>Штукатурка</option><option>Плитка</option>
+      <option>Покраска</option><option>Гипсокартон</option>
+      <option>Потолки</option><option>Полы</option>
+      <option>Двери</option><option>Демонтаж</option>
+      <option>Универсал</option>
+    </select>
+    <select class="crm-filter" id="contractorStatusFilter" onchange="renderContractorsTable()">
+      <option value="">Все статусы</option>
+      <option>Свободен</option><option>Занят</option><option>На паузе</option>
+    </select>
+    <input class="crm-search" type="text" placeholder="Поиск..." id="contractorSearch" oninput="renderContractorsTable()">
+  </div>
+
+  <!-- FORM -->
+  <div class="crm-form-wrap" id="contractorFormWrap" style="display:none">
+    <div class="crm-form-title" id="contractorFormTitle">Новый подрядчик</div>
+    <div class="crm-form-grid">
+      <div class="form-group span2">
+        <label>ФИО / Название бригады *</label>
+        <input type="text" id="cof_name" placeholder="Иванов Иван или Бригада «Мастер»">
+      </div>
+      <div class="form-group">
+        <label>Телефон *</label>
+        <input type="tel" id="cof_phone" placeholder="+7 (___) ___-__-__" oninput="phoneFormat(this)">
+      </div>
+      <div class="form-group">
+        <label>Ставка (₸)</label>
+        <input type="number" id="cof_rate" placeholder="15000" min="0">
+      </div>
+      <div class="form-group">
+        <label>Ед. ставки</label>
+        <select id="cof_rate_unit">
+          <option>₸/день</option>
+          <option>₸/м²</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Статус</label>
+        <select id="cof_status">
+          <option>Свободен</option>
+          <option>Занят</option>
+          <option>На паузе</option>
+        </select>
+      </div>
+      <div class="form-group span2">
+        <label>Текущий объект</label>
+        <input type="text" id="cof_current" placeholder="мкр. Ауэзов, ул. Жандосова 12">
+      </div>
+      <div class="form-group">
+        <label>Рейтинг</label>
+        <div class="star-input" id="cof_stars_wrap">
+          <span onclick="setContractorStar(1)">★</span>
+          <span onclick="setContractorStar(2)">★</span>
+          <span onclick="setContractorStar(3)">★</span>
+          <span onclick="setContractorStar(4)">★</span>
+          <span onclick="setContractorStar(5)">★</span>
+        </div>
+        <input type="hidden" id="cof_rating" value="0">
+      </div>
+      <div class="form-group span3">
+        <label>Специализация</label>
+        <div class="multi-check-wrap" id="cof_specs">
+          <label><input type="checkbox" value="Электрика"> Электрика</label>
+          <label><input type="checkbox" value="Сантехника"> Сантехника</label>
+          <label><input type="checkbox" value="Штукатурка"> Штукатурка</label>
+          <label><input type="checkbox" value="Плитка"> Плитка</label>
+          <label><input type="checkbox" value="Покраска"> Покраска</label>
+          <label><input type="checkbox" value="Гипсокартон"> Гипсокартон</label>
+          <label><input type="checkbox" value="Потолки"> Потолки</label>
+          <label><input type="checkbox" value="Полы"> Полы</label>
+          <label><input type="checkbox" value="Двери"> Двери</label>
+          <label><input type="checkbox" value="Демонтаж"> Демонтаж</label>
+          <label><input type="checkbox" value="Универсал"> Универсал</label>
+        </div>
+      </div>
+      <div class="form-group span3">
+        <label>Примечание</label>
+        <input type="text" id="cof_note" placeholder="Заметки...">
+      </div>
+    </div>
+    <div class="crm-form-actions">
+      <button class="btn btn-primary btn-sm" onclick="saveContractor()">Сохранить</button>
+      <button class="btn btn-outline btn-sm" onclick="closeContractorForm()">Отмена</button>
+      <button class="btn btn-danger btn-sm" id="contractorDeleteBtn" style="display:none;margin-left:auto" onclick="deleteContractor()">Удалить</button>
+    </div>
+  </div>
+
+  <div class="crm-table-wrap">
+    <div style="overflow-x:auto">
+      <table class="crm-table" id="contractorsTable">
+        <thead>
+          <tr>
+            <th>ФИО / Бригада</th>
+            <th>Телефон</th>
+            <th>Специализация</th>
+            <th>Ставка</th>
+            <th>Рейтинг</th>
+            <th>Статус</th>
+            <th style="width:40px"></th>
+          </tr>
+        </thead>
+        <tbody id="contractorsTbody"></tbody>
+      </table>
+    </div>
+    <div id="contractorsEmpty" class="crm-empty" style="display:none">
+      <div class="crm-empty-icon">🔧</div>
+      Нет подрядчиков. Нажмите «Добавить подрядчика» чтобы начать.
+    </div>
+  </div>
+
+</div>
+</div><!-- /paneContractors -->
+
+<!-- ═══ TAB: ПОСТАВЩИКИ ═══ -->
+<div class="tab-pane" id="paneSuppliers">
+<div class="crm-wrap">
+
+  <div class="crm-toolbar">
+    <button class="btn btn-primary btn-sm" onclick="openSupplierForm()">+ Добавить поставщика</button>
+    <div class="spacer"></div>
+    <select class="crm-filter" id="supplierCatFilter" onchange="renderSuppliersTable()">
+      <option value="">Все категории</option>
+      <option>Сухие смеси</option><option>Плитка/керамогранит</option>
+      <option>Ламинат/паркет</option><option>Краска</option>
+      <option>Обои</option><option>Электрика</option>
+      <option>Сантехника</option><option>Двери</option>
+      <option>Потолки</option><option>Инструмент</option>
+    </select>
+    <input class="crm-search" type="text" placeholder="Поиск..." id="supplierSearch" oninput="renderSuppliersTable()">
+  </div>
+
+  <!-- FORM -->
+  <div class="crm-form-wrap" id="supplierFormWrap" style="display:none">
+    <div class="crm-form-title" id="supplierFormTitle">Новый поставщик</div>
+    <div class="crm-form-grid">
+      <div class="form-group span2">
+        <label>Название компании *</label>
+        <input type="text" id="sf_company" placeholder="ТОО «СтройМаркет»">
+      </div>
+      <div class="form-group span2">
+        <label>Контактное лицо</label>
+        <input type="text" id="sf_contact" placeholder="Иванов Иван">
+      </div>
+      <div class="form-group">
+        <label>Телефон *</label>
+        <input type="tel" id="sf_phone" placeholder="+7 (___) ___-__-__" oninput="phoneFormat(this)">
+      </div>
+      <div class="form-group">
+        <label>Условия оплаты</label>
+        <select id="sf_payment">
+          <option value="">—</option>
+          <option>Предоплата</option>
+          <option>Постоплата</option>
+          <option>Рассрочка</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Скидка (%)</label>
+        <input type="number" id="sf_discount" placeholder="5" min="0" max="100">
+      </div>
+      <div class="form-group span2">
+        <label>Адрес / склад</label>
+        <input type="text" id="sf_address" placeholder="ул. Абая 10, склад №3">
+      </div>
+      <div class="form-group span3">
+        <label>Категории материалов</label>
+        <div class="multi-check-wrap" id="sf_cats">
+          <label><input type="checkbox" value="Сухие смеси"> Сухие смеси</label>
+          <label><input type="checkbox" value="Плитка/керамогранит"> Плитка/керамогранит</label>
+          <label><input type="checkbox" value="Ламинат/паркет"> Ламинат/паркет</label>
+          <label><input type="checkbox" value="Краска"> Краска</label>
+          <label><input type="checkbox" value="Обои"> Обои</label>
+          <label><input type="checkbox" value="Электрика"> Электрика</label>
+          <label><input type="checkbox" value="Сантехника"> Сантехника</label>
+          <label><input type="checkbox" value="Двери"> Двери</label>
+          <label><input type="checkbox" value="Потолки"> Потолки</label>
+          <label><input type="checkbox" value="Инструмент"> Инструмент</label>
+        </div>
+      </div>
+      <div class="form-group span3">
+        <label>Примечание</label>
+        <input type="text" id="sf_note" placeholder="Заметки, сайт, адрес склада...">
+      </div>
+    </div>
+    <div class="crm-form-actions">
+      <button class="btn btn-primary btn-sm" onclick="saveSupplier()">Сохранить</button>
+      <button class="btn btn-outline btn-sm" onclick="closeSupplierForm()">Отмена</button>
+      <button class="btn btn-danger btn-sm" id="supplierDeleteBtn" style="display:none;margin-left:auto" onclick="deleteSupplier()">Удалить</button>
+    </div>
+  </div>
+
+  <div class="crm-table-wrap">
+    <div style="overflow-x:auto">
+      <table class="crm-table" id="suppliersTable">
+        <thead>
+          <tr>
+            <th>Название</th>
+            <th>Контакт</th>
+            <th>Телефон</th>
+            <th>Категории</th>
+            <th>Скидка</th>
+            <th>Условия</th>
+            <th style="width:40px"></th>
+          </tr>
+        </thead>
+        <tbody id="suppliersTbody"></tbody>
+      </table>
+    </div>
+    <div id="suppliersEmpty" class="crm-empty" style="display:none">
+      <div class="crm-empty-icon">🏪</div>
+      Нет поставщиков. Нажмите «Добавить поставщика» чтобы начать.
+    </div>
+  </div>
+
+</div>
+</div><!-- /paneSuppliers -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════
+const CATS = [
+  { id:'demolition', name:'Демонтажные работы', items:[
+    { id:'d1', name:'Демонтаж обоев', unit:'м²', price:800 },
+    { id:'d2', name:'Демонтаж напольного покрытия', unit:'м²', price:1200 },
+    { id:'d3', name:'Демонтаж плитки', unit:'м²', price:1500 },
+    { id:'d4', name:'Демонтаж стяжки', unit:'м²', price:2500 },
+    { id:'d5', name:'Вывоз мусора (контейнер)', unit:'шт', price:45000 },
+  ]},
+  { id:'rough', name:'Черновые работы', items:[
+    { id:'r1', name:'Штукатурка стен (по маякам)', unit:'м²', price:3500 },
+    { id:'r2', name:'Шпатлёвка стен (2 слоя)', unit:'м²', price:2000 },
+    { id:'r3', name:'Стяжка пола (до 5 см)', unit:'м²', price:4500 },
+    { id:'r4', name:'Стяжка пола (до 10 см)', unit:'м²', price:7500 },
+    { id:'r5', name:'Грунтовка стен', unit:'м²', price:500 },
+    { id:'r6', name:'Грунтовка пола', unit:'м²', price:500 },
+  ]},
+  { id:'electrical', name:'Электрика', items:[
+    { id:'e1', name:'Разводка электрики (точка)', unit:'шт', price:4500 },
+    { id:'e2', name:'Установка розетки', unit:'шт', price:1000 },
+    { id:'e3', name:'Установка выключателя', unit:'шт', price:1500 },
+    { id:'e4', name:'Прокладка кабеля', unit:'м.п.', price:600 },
+    { id:'e5', name:'Установка автомата', unit:'шт', price:2500 },
+    { id:'e6', name:'Монтаж щитка', unit:'шт', price:15000 },
+  ]},
+  { id:'plumbing', name:'Сантехника', items:[
+    { id:'p1', name:'Разводка водоснабжения (точка)', unit:'шт', price:5000 },
+    { id:'p2', name:'Разводка канализации (точка)', unit:'шт', price:4000 },
+    { id:'p3', name:'Установка унитаза', unit:'шт', price:8000 },
+    { id:'p4', name:'Установка раковины', unit:'шт', price:5000 },
+    { id:'p5', name:'Установка ванны', unit:'шт', price:12000 },
+    { id:'p6', name:'Установка смесителя', unit:'шт', price:3500 },
+    { id:'p7', name:'Установка полотенцесушителя', unit:'шт', price:6000 },
+    { id:'p8', name:'Подключение стиральной машины', unit:'шт', price:4000 },
+  ]},
+  { id:'walls', name:'Отделка стен', items:[
+    { id:'w1', name:'Покраска стен (2 слоя)', unit:'м²', price:1200 },
+    { id:'w2', name:'Поклейка обоев', unit:'м²', price:1200 },
+    { id:'w3', name:'Декоративная штукатурка', unit:'м²', price:4500 },
+    { id:'w4', name:'Укладка плитки на стены', unit:'м²', price:5500 },
+  ]},
+  { id:'floors', name:'Полы', items:[
+    { id:'f1', name:'Укладка ламината', unit:'м²', price:1200 },
+    { id:'f2', name:'Укладка плитки на пол', unit:'м²', price:5000 },
+    { id:'f3', name:'Укладка керамогранита', unit:'м²', price:5500 },
+    { id:'f4', name:'Укладка тёплого пола', unit:'м²', price:3500 },
+    { id:'f5', name:'Монтаж плинтуса', unit:'м.п.', price:600 },
+    { id:'f6', name:'Наливной пол', unit:'м²', price:2500 },
+  ]},
+  { id:'ceilings', name:'Потолки', items:[
+    { id:'c1', name:'Натяжной потолок (матовый)', unit:'м²', price:3500 },
+    { id:'c2', name:'Натяжной потолок (глянцевый)', unit:'м²', price:4000 },
+    { id:'c3', name:'Потолок из гипсокартона', unit:'м²', price:4500 },
+    { id:'c4', name:'Покраска потолка', unit:'м²', price:1000 },
+  ]},
+  { id:'doors', name:'Двери и окна', items:[
+    { id:'dw1', name:'Установка межкомнатной двери', unit:'шт', price:12000 },
+    { id:'dw2', name:'Установка входной двери', unit:'шт', price:18000 },
+    { id:'dw3', name:'Установка подоконника', unit:'шт', price:5000 },
+    { id:'dw4', name:'Откосы оконные', unit:'м.п.', price:2500 },
+  ]},
+  { id:'misc', name:'Прочее', items:[
+    { id:'m1', name:'Уборка после ремонта', unit:'м²', price:500 },
+    { id:'m2', name:'Доставка материалов', unit:'рейс', price:15000 },
+    { id:'m3', name:'Дизайн-проект', unit:'м²', price:5000 },
+    { id:'m4', name:'Авторский надзор', unit:'м²', price:2000 },
+  ]},
+];
+
+const PKG_PRICE = { std:90000, comfort:110000, comfortplus:130000 };
+const MAT_PCT   = { std:120,   comfort:140,    comfortplus:170 };
+
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+let rooms = [];
+let roomIdCtr = 0;
+let customCatCtr = 0;
+let customItemCtr = 0;
+let customCats = []; // extra categories
+let state = {}; // itemId -> { qty, price, on }
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('estimateDate').value = todayStr();
+  initState();
+  renderEstimate();
+  renderSaved();
+  updateSummary();
+});
+
+function todayStr() {
+  return new Date().toISOString().split('T')[0];
+}
+
+function initState() {
+  allItems().forEach(item => {
+    if (!state[item.id]) state[item.id] = { qty: 0, price: item.price, on: false };
+  });
+}
+
+function allCats() { return [...CATS, ...customCats]; }
+function allItems() { return allCats().flatMap(c => c.items); }
+
+// ═══════════════════════════════════════
+// CARD COLLAPSE
+// ═══════════════════════════════════════
+function toggleCard(header) {
+  const body = header.nextElementSibling;
+  header.classList.toggle('collapsed');
+  body.classList.toggle('hidden');
+}
+
+// ═══════════════════════════════════════
+// PHONE FORMAT
+// ═══════════════════════════════════════
+function phoneFormat(inp) {
+  let v = inp.value.replace(/\D/g, '');
+  if (v.startsWith('8')) v = '7' + v.slice(1);
+  if (v.length && !v.startsWith('7')) v = '7' + v;
+  v = v.slice(0, 11);
+  let f = '+7';
+  if (v.length > 1) f += ' (' + v.slice(1, 4);
+  if (v.length >= 4) f += ') ' + v.slice(4, 7);
+  if (v.length >= 7) f += '-' + v.slice(7, 9);
+  if (v.length >= 9) f += '-' + v.slice(9, 11);
+  inp.value = f;
+}
+
+// ═══════════════════════════════════════
+// ROOMS
+// ═══════════════════════════════════════
+function addRoom(name) {
+  rooms.push({ id: ++roomIdCtr, name, area: '', perim: '', height: 2.7, windows: 1, doors: 1 });
+  renderRooms();
+}
+
+function removeRoom(id) {
+  rooms = rooms.filter(r => r.id !== id);
+  renderRooms();
+}
+
+function renderRooms() {
+  const el = document.getElementById('roomsList');
+  if (!rooms.length) {
+    el.innerHTML = '<div style="color:var(--text-muted);font-size:12px;text-align:center;padding:16px">Добавьте помещения для расчёта</div>';
+    return;
+  }
+  el.innerHTML = rooms.map(r => `
+    <div class="room-card">
+      <div class="room-card-header">
+        <input class="room-name" value="${esc(r.name)}" placeholder="Название"
+          onchange="setRoomField(${r.id},'name',this.value)">
+        <button class="btn btn-danger btn-xs no-print" onclick="removeRoom(${r.id})">✕</button>
+      </div>
+      <div class="room-card-body">
+        <div class="room-fields">
+          <div class="room-field"><label>Площадь (м²)</label>
+            <input type="number" value="${r.area}" placeholder="20" min="0" step="0.1"
+              oninput="setRoomField(${r.id},'area',this.value);calcRoom(${r.id})"></div>
+          <div class="room-field"><label>Периметр (м)</label>
+            <input type="number" id="rperim${r.id}" value="${r.perim}" placeholder="авто" min="0" step="0.1"
+              oninput="setRoomField(${r.id},'perim',this.value);calcRoom(${r.id})"></div>
+          <div class="room-field"><label>Высота (м)</label>
+            <input type="number" value="${r.height}" placeholder="2.7" min="2" max="5" step="0.05"
+              oninput="setRoomField(${r.id},'height',this.value);calcRoom(${r.id})"></div>
+          <div class="room-field"><label>Окна (шт)</label>
+            <input type="number" value="${r.windows}" placeholder="1" min="0"
+              oninput="setRoomField(${r.id},'windows',this.value);calcRoom(${r.id})"></div>
+          <div class="room-field"><label>Двери (шт)</label>
+            <input type="number" value="${r.doors}" placeholder="1" min="0"
+              oninput="setRoomField(${r.id},'doors',this.value);calcRoom(${r.id})"></div>
+        </div>
+        <div class="room-area-calc" id="rcalc${r.id}">${roomCalcText(r)}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setRoomField(id, field, val) {
+  const r = rooms.find(x => x.id === id);
+  if (!r) return;
+  r[field] = field === 'name' ? val : parseFloat(val) || 0;
+}
+
+function calcRoom(id) {
+  const r = rooms.find(x => x.id === id);
+  if (!r) return;
+  const el = document.getElementById('rcalc' + id);
+  if (el) el.innerHTML = roomCalcText(r);
+}
+
+function roomCalcText(r) {
+  const area = parseFloat(r.area) || 0;
+  const perim = parseFloat(r.perim) || (area > 0 ? +(Math.sqrt(area) * 4).toFixed(1) : 0);
+  const h = parseFloat(r.height) || 2.7;
+  const wins = parseInt(r.windows) || 0;
+  const drs = parseInt(r.doors) || 0;
+  const walls = Math.max(0, perim * h - wins * 1.5 - drs * 2.0);
+  if (!area) return '<span>—</span>';
+  return `Периметр: <span>${perim.toFixed(1)} м</span> &nbsp;·&nbsp; Стены (чистые): <span>${walls.toFixed(1)} м²</span> &nbsp;·&nbsp; Пол: <span>${area.toFixed(1)} м²</span>`;
+}
+
+// ═══════════════════════════════════════
+// ESTIMATE
+// ═══════════════════════════════════════
+function renderEstimate() {
+  document.getElementById('estimateContainer').innerHTML =
+    allCats().map(cat => renderCat(cat)).join('');
+}
+
+function renderCat(cat) {
+  const total = catTotal(cat);
+  return `
+    <div class="category-block" id="catblock${cat.id}">
+      <div class="category-header" onclick="toggleCat(this, '${cat.id}')">
+        ${esc(cat.name)}
+        <span class="cat-total" id="cattotal${cat.id}">${total > 0 ? fmt(total) + ' ₸' : ''}</span>
+        <svg class="cat-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="category-body" id="catbody${cat.id}">
+        <div class="table-wrap">
+          <table class="est-table">
+            <thead><tr>
+              <th class="td-check no-print"></th>
+              <th class="td-name">Наименование работ</th>
+              <th class="td-unit">Ед.</th>
+              <th class="td-qty">Кол-во</th>
+              <th class="td-price">Цена, ₸</th>
+              <th class="td-total">Сумма</th>
+              <th class="td-del no-print"></th>
+            </tr></thead>
+            <tbody id="tbody${cat.id}">
+              ${cat.items.map(item => renderRow(item, cat.id)).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="cat-add-row no-print">
+          <button class="btn btn-outline btn-xs" onclick="addCustomItem('${cat.id}')">+ Добавить строку</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderRow(item, catId) {
+  const st = state[item.id] || { qty: 0, price: item.price, on: false };
+  const tot = st.on ? st.qty * st.price : 0;
+  return `<tr id="row${item.id}" class="${st.on ? '' : 'row-off'}">
+    <td class="td-check no-print">
+      <input type="checkbox" class="row-check" ${st.on ? 'checked' : ''} onchange="toggleRow('${item.id}',this.checked,'${catId}')">
+    </td>
+    <td class="td-name">${esc(item.name)}</td>
+    <td class="td-unit">${esc(item.unit)}</td>
+    <td class="td-qty">
+      <input type="number" class="qty-input" id="qty${item.id}" value="${st.qty || ''}" placeholder="0" min="0" step="0.1"
+        oninput="setQty('${item.id}','${catId}',this.value)"
+        onkeydown="tabKey(event,'${item.id}','qty')">
+    </td>
+    <td class="td-price">
+      <input type="number" class="price-input" id="price${item.id}" value="${st.price}" min="0" step="100"
+        oninput="setPrice('${item.id}','${catId}',this.value)"
+        onkeydown="tabKey(event,'${item.id}','price')">
+    </td>
+    <td class="td-total"><span class="row-total" id="rowtot${item.id}">${tot > 0 ? fmt(tot) + ' ₸' : '—'}</span></td>
+    <td class="td-del no-print"><button class="row-del-btn" onclick="delRow('${catId}','${item.id}')">✕</button></td>
+  </tr>`;
+}
+
+function toggleCat(header, catId) {
+  const body = document.getElementById('catbody' + catId);
+  header.classList.toggle('collapsed');
+  body.classList.toggle('hidden');
+}
+
+function toggleRow(itemId, on, catId) {
+  if (!state[itemId]) state[itemId] = { qty: 0, price: 0, on: false };
+  state[itemId].on = on;
+  const row = document.getElementById('row' + itemId);
+  if (row) row.classList.toggle('row-off', !on);
+  refreshRowTotal(itemId);
+  refreshCatTotal(catId);
+  updateSummary();
+}
+
+function setQty(itemId, catId, val) {
+  if (!state[itemId]) state[itemId] = { qty: 0, price: 0, on: false };
+  state[itemId].qty = parseFloat(val) || 0;
+  // Auto-enable if qty > 0
+  if (state[itemId].qty > 0 && !state[itemId].on) {
+    state[itemId].on = true;
+    const cb = document.querySelector(`#row${itemId} .row-check`);
+    if (cb) cb.checked = true;
+    const row = document.getElementById('row' + itemId);
+    if (row) row.classList.remove('row-off');
+  }
+  refreshRowTotal(itemId);
+  refreshCatTotal(catId);
+  updateSummary();
+}
+
+function setPrice(itemId, catId, val) {
+  if (!state[itemId]) state[itemId] = { qty: 0, price: 0, on: false };
+  state[itemId].price = parseFloat(val) || 0;
+  refreshRowTotal(itemId);
+  refreshCatTotal(catId);
+  updateSummary();
+}
+
+function refreshRowTotal(itemId) {
+  const el = document.getElementById('rowtot' + itemId);
+  if (!el) return;
+  const st = state[itemId];
+  const tot = st && st.on ? st.qty * st.price : 0;
+  el.textContent = tot > 0 ? fmt(tot) + ' ₸' : '—';
+}
+
+function refreshCatTotal(catId) {
+  const cat = allCats().find(c => c.id === catId);
+  const el = document.getElementById('cattotal' + catId);
+  if (!cat || !el) return;
+  const tot = catTotal(cat);
+  el.textContent = tot > 0 ? fmt(tot) + ' ₸' : '';
+}
+
+function catTotal(cat) {
+  return cat.items.reduce((s, item) => {
+    const st = state[item.id];
+    return s + (st && st.on ? st.qty * st.price : 0);
+  }, 0);
+}
+
+function tabKey(e, itemId, field) {
+  if (e.key !== 'Tab') return;
+  e.preventDefault();
+  if (field === 'qty') {
+    document.getElementById('price' + itemId)?.focus();
+  } else {
+    const items = allItems();
+    const idx = items.findIndex(i => i.id === itemId);
+    if (idx < items.length - 1) document.getElementById('qty' + items[idx + 1].id)?.focus();
+  }
+}
+
+// ═══════════════════════════════════════
+// ADD/DELETE
+// ═══════════════════════════════════════
+function addCustomItem(catId) {
+  const id = 'ci' + (++customItemCtr);
+  const item = { id, name: 'Новая работа', unit: 'шт', price: 0 };
+  state[id] = { qty: 0, price: 0, on: false };
+  const cat = allCats().find(c => c.id === catId);
+  if (!cat) return;
+  cat.items.push(item);
+  const tbody = document.getElementById('tbody' + catId);
+  if (!tbody) return;
+  tbody.insertAdjacentHTML('beforeend', renderRow(item, catId));
+  // Make name editable
+  const nameTd = document.querySelector(`#row${id} .td-name`);
+  if (nameTd) {
+    nameTd.contentEditable = 'true';
+    nameTd.style.outline = '1px dashed var(--gold)';
+    nameTd.style.borderRadius = '2px';
+    nameTd.focus();
+    const finish = () => {
+      item.name = nameTd.textContent.trim() || 'Работа';
+      nameTd.textContent = item.name;
+      nameTd.contentEditable = 'false';
+      nameTd.style.outline = '';
+    };
+    nameTd.addEventListener('blur', finish, { once: true });
+    nameTd.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); nameTd.blur(); } });
+  }
+}
+
+function addCustomCategory() {
+  const name = prompt('Название категории:');
+  if (!name?.trim()) return;
+  const id = 'cc' + (++customCatCtr);
+  customCats.push({ id, name: name.trim(), items: [] });
+  renderEstimate();
+}
+
+function delRow(catId, itemId) {
+  const cat = allCats().find(c => c.id === catId);
+  if (!cat) return;
+  cat.items = cat.items.filter(i => i.id !== itemId);
+  delete state[itemId];
+  document.getElementById('row' + itemId)?.remove();
+  refreshCatTotal(catId);
+  updateSummary();
+}
+
+// ═══════════════════════════════════════
+// CHECK ALL / CLEAR
+// ═══════════════════════════════════════
+function checkAll(on) {
+  allItems().forEach(item => {
+    if (!state[item.id]) state[item.id] = { qty: 0, price: item.price, on: false };
+    state[item.id].on = on;
+    const cb = document.querySelector(`#row${item.id} .row-check`);
+    if (cb) cb.checked = on;
+    const row = document.getElementById('row' + item.id);
+    if (row) row.classList.toggle('row-off', !on);
+    refreshRowTotal(item.id);
+  });
+  allCats().forEach(c => refreshCatTotal(c.id));
+  updateSummary();
+}
+
+function clearAll() {
+  if (!confirm('Очистить все количества?')) return;
+  allItems().forEach(item => {
+    if (!state[item.id]) return;
+    state[item.id].qty = 0;
+    state[item.id].on = false;
+    const inp = document.getElementById('qty' + item.id);
+    if (inp) inp.value = '';
+    const cb = document.querySelector(`#row${item.id} .row-check`);
+    if (cb) cb.checked = false;
+    const row = document.getElementById('row' + item.id);
+    if (row) row.classList.add('row-off');
+    refreshRowTotal(item.id);
+  });
+  allCats().forEach(c => refreshCatTotal(c.id));
+  updateSummary();
+}
+
+// ═══════════════════════════════════════
+// QUICK FILL
+// ═══════════════════════════════════════
+function quickFill(pkg) {
+  const area = parseFloat(document.getElementById('totalArea').value) || 60;
+  const rc = parseInt(document.getElementById('roomCount').value) || 3;
+  const batArea = Math.max(4, Math.round(area * 0.06));
+  const wcArea  = Math.max(2, Math.round(area * 0.03));
+  const kitArea = Math.max(9, Math.round(area * 0.13));
+  const sanArea = batArea + wcArea;
+  const livArea = area - kitArea - sanArea;
+  const wallArea = Math.round(area * 2.8);
+  const perim = Math.round(Math.sqrt(area) * 4 * 1.5);
+
+  // Reset
+  allItems().forEach(item => {
+    if (!state[item.id]) state[item.id] = { qty: 0, price: item.price, on: false };
+    state[item.id].qty = 0;
+    state[item.id].on = false;
+  });
+
+  const set = (id, qty) => {
+    if (!state[id]) return;
+    state[id].qty = Math.round(qty * 10) / 10;
+    state[id].on = qty > 0;
+  };
+
+  // STANDARD
+  set('d1', wallArea);
+  set('d2', area);
+  set('d5', Math.max(1, Math.ceil(area / 35)));
+  set('r1', wallArea);
+  set('r2', wallArea);
+  set('r3', area);
+  set('r5', wallArea);
+  set('r6', area);
+  set('e1', Math.round(area * 0.38));
+  set('e2', Math.round(area * 0.25));
+  set('e3', rc * 2 + 2);
+  set('e4', Math.round(area * 2.2));
+  set('e5', Math.round(area * 0.18));
+  set('e6', 1);
+  set('p1', 4); set('p2', 3);
+  set('p3', 1); set('p4', 1); set('p5', 1);
+  set('p6', 2); set('p8', 1);
+  set('w2', wallArea - sanArea * 3);  // обои (без сан)
+  set('w4', sanArea * 3);             // плитка стены сан
+  set('f1', livArea);                 // ламинат
+  set('f2', sanArea + kitArea);       // плитка пол
+  set('f5', perim);
+  set('c1', area);
+  set('dw1', rc + 1);
+  set('dw2', 1);
+  set('dw3', Math.max(1, Math.round(rc * 0.6)));
+  set('m1', area);
+  set('m2', 2);
+
+  if (pkg === 'comfort' || pkg === 'comfortplus') {
+    set('m3', area);
+    set('f3', kitArea);               // керамогранит кухня
+    set('f2', sanArea);               // плитка только в сан
+    set('f4', sanArea);               // тёплый пол в сан
+    set('p7', 1);
+    set('w1', wallArea - sanArea * 3 - kitArea * 2.4); // частично покраска
+    set('w2', wallArea - sanArea * 3 - (wallArea - sanArea * 3 - kitArea * 2.4)); // обои меньше
+  }
+
+  if (pkg === 'comfortplus') {
+    set('m4', area);
+    set('f4', area - sanArea);        // тёплый пол везде
+    set('w3', Math.round(wallArea * 0.25)); // декор. штукатурка
+    set('c2', Math.round(area * 0.3));  // часть потолков глянец
+    set('c1', Math.round(area * 0.7));
+  }
+
+  // Switch package selector
+  const map = { std:'pkgStd', comfort:'pkgComfort', comfortplus:'pkgComfortP' };
+  const el = document.getElementById(map[pkg]);
+  if (el) { el.checked = true; onPkgChange(); }
+
+  renderEstimate();
+  updateSummary();
+  const names = { std:'Стандарт', comfort:'Комфорт', comfortplus:'Комфорт+' };
+  showToast(`Заполнено по пакету «${names[pkg]}»`, 'success');
+}
+
+// ═══════════════════════════════════════
+// PACKAGE
+// ═══════════════════════════════════════
+function getPkg() {
+  return document.querySelector('input[name=pkg]:checked')?.value || 'std';
+}
+function onPkgChange() {
+  const pct = MAT_PCT[getPkg()];
+  const el = document.getElementById('matPct');
+  if (el) { el.value = pct; clearMatOverride(); }
+  updateSummary();
+}
+function clearMatOverride() {
+  const el = document.getElementById('matOverride');
+  if (el) el.value = '';
+}
+
+// ═══════════════════════════════════════
+// SUMMARY
+// ═══════════════════════════════════════
+function updateSummary() {
+  const cats = allCats();
+  const catTots = cats.map(c => ({ name: c.name, total: catTotal(c) }));
+  const worksTotal = catTots.reduce((s, c) => s + c.total, 0);
+
+  const area = parseFloat(document.getElementById('totalArea')?.value) || 0;
+  const pkg = getPkg();
+  const pkgPerM2 = PKG_PRICE[pkg];
+  const pkgTotal = area * pkgPerM2;
+  const matPct = parseFloat(document.getElementById('matPct')?.value ?? MAT_PCT[pkg]);
+  const matOverride = parseFloat(document.getElementById('matOverride')?.value || '') || 0;
+  const matCost = matOverride > 0 ? matOverride : Math.round(worksTotal * matPct / 100);
+  const grand = worksTotal + matCost;
+  const ppm2 = area > 0 ? Math.round(grand / area) : 0;
+
+  // Compare
+  let cmpClass = '', cmpTitle = '', cmpText = '';
+  if (pkgTotal > 0) {
+    const diff = grand - pkgTotal;
+    const pct = Math.abs(diff) / pkgTotal * 100;
+    if (pct < 10) {
+      cmpClass = 'ok'; cmpTitle = '✓ В рамках пакета';
+      cmpText = `Расхождение ${pct.toFixed(1)}% — норма`;
+    } else if (diff < 0) {
+      cmpClass = 'warn'; cmpTitle = '⚠ Смета ниже пакета';
+      cmpText = `На ${fmt(-diff)} ₸ (${pct.toFixed(0)}%) ниже ${fmt(pkgTotal)} ₸`;
+    } else {
+      cmpClass = 'over'; cmpTitle = '↑ Смета выше пакета';
+      cmpText = `На ${fmt(diff)} ₸ (${pct.toFixed(0)}%) выше ${fmt(pkgTotal)} ₸`;
+    }
+  }
+
+  // Margin
+  const marginPct = pkgTotal > 0 ? Math.round((pkgTotal / grand - 1) * 100) : 0;
+  const mColor = marginPct >= 15 ? '#2d7a4f' : marginPct >= 5 ? '#c9963b' : '#c0392b';
+  const mWidth = Math.min(100, Math.max(0, 50 + marginPct * 2));
+
+  const catRows = catTots.filter(c => c.total > 0).map(c =>
+    `<div class="sum-row cat-row"><span>${esc(c.name)}</span><span>${fmt(c.total)} ₸</span></div>`
+  ).join('');
+
+  document.getElementById('summaryBody').innerHTML = `
+    ${catRows}
+    ${catRows ? '<div class="sum-divider"></div>' : ''}
+    <div class="sum-row works-total"><span>Итого работы:</span><span>${fmt(worksTotal)} ₸</span></div>
+    <div class="sum-divider"></div>
+    <div class="mat-row">
+      <span class="mat-label">Материалы (% от работ):</span>
+      <div class="mat-controls">
+        <input type="number" id="matPct" value="${matPct}" min="0" max="500" step="5" oninput="clearMatOverride();updateSummary()">
+        <span class="mat-pct-sym">%</span>
+      </div>
+    </div>
+    <div class="mat-row">
+      <span class="mat-label">Сумма материалов:</span>
+      <div class="mat-controls">
+        <input type="number" id="matOverride" placeholder="${fmt(matCost)}" min="0" step="1000" oninput="updateSummary()" style="width:110px">
+        <span class="mat-pct-sym">₸</span>
+      </div>
+    </div>
+    <div class="sum-divider"></div>
+    <div class="sum-row" style="padding:10px 0 0;">
+      <div class="sum-grand">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span>ИТОГО (работы + материалы):</span>
+          <span>${fmt(grand)} ₸</span>
+        </div>
+      </div>
+    </div>
+    <div class="sum-row" style="margin-top:8px">
+      <span style="font-size:12px;color:var(--text-muted)">Цена за м²:</span>
+      <span style="font-weight:700">${area > 0 ? fmt(ppm2) + ' ₸' : '—'}</span>
+    </div>
+    ${pkgTotal > 0 ? `
+    <div class="sum-row">
+      <span style="font-size:12px;color:var(--text-muted)">Пакет (${fmt(pkgPerM2)} ₸/м²):</span>
+      <span style="font-size:12px;font-weight:600">${fmt(pkgTotal)} ₸</span>
+    </div>
+    <div class="pkg-compare ${cmpClass}">
+      <div class="cmp-title">${cmpTitle}</div>
+      <div>${cmpText}</div>
+    </div>
+    <div class="margin-wrap">
+      <div class="margin-labels">
+        <span>Маржа (цена пакета vs смета)</span>
+        <span style="color:${mColor};font-weight:600">${marginPct > 0 ? '+' : ''}${marginPct}%</span>
+      </div>
+      <div class="margin-bar"><div class="margin-fill" style="width:${mWidth}%;background:${mColor}"></div></div>
+    </div>` : ''}
+  `;
+
+  // Update print header
+  const client = document.getElementById('clientName')?.value;
+  const addr = document.getElementById('clientAddress')?.value;
+  const dt = document.getElementById('estimateDate')?.value;
+  const ph = document.getElementById('phTitle');
+  if (ph) ph.textContent = `Предварительная смета ${client ? '— ' + client : ''} ${addr ? '(' + addr + ')' : ''} ${dt ? '| ' + dt : ''}`;
+}
+
+// ═══════════════════════════════════════
+// SAVE / LOAD
+// ═══════════════════════════════════════
+function collectData() {
+  return {
+    client: {
+      name: document.getElementById('clientName').value,
+      phone: document.getElementById('clientPhone').value,
+      address: document.getElementById('clientAddress').value,
+      area: document.getElementById('totalArea').value,
+      rooms: document.getElementById('roomCount').value,
+      housing: document.querySelector('input[name=housingType]:checked')?.value,
+      pkg: getPkg(),
+      date: document.getElementById('estimateDate').value,
+    },
+    rooms, state,
+    customCats: customCats.map(c => ({ id: c.id, name: c.name, items: c.items })),
+  };
+}
+
+function saveEstimate() {
+  const data = collectData();
+  const name = data.client.name || 'Смета';
+  const key = 'rp_' + Date.now();
+  const idx = getSavedIndex();
+  idx.push({ key, name, date: data.client.date, area: data.client.area });
+  localStorage.setItem('rp_index', JSON.stringify(idx));
+  localStorage.setItem(key, JSON.stringify(data));
+  renderSaved();
+  showToast('Смета сохранена', 'success');
+}
+
+function getSavedIndex() {
+  try { return JSON.parse(localStorage.getItem('rp_index') || '[]'); } catch { return []; }
+}
+
+function renderSaved() {
+  const idx = getSavedIndex();
+  const el = document.getElementById('savedList');
+  if (!el) return;
+  if (!idx.length) {
+    el.innerHTML = '<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:10px">Нет сохранённых смет</div>';
+    return;
+  }
+  el.innerHTML = [...idx].reverse().map(s => `
+    <div class="saved-item">
+      <div class="saved-name" onclick="loadEstimate('${s.key}')">${esc(s.name)}</div>
+      <div class="saved-meta">${s.date || ''} · ${s.area || '—'} м²</div>
+      <button class="btn btn-danger btn-xs" onclick="deleteSaved('${s.key}')">✕</button>
+    </div>`).join('');
+}
+
+function loadEstimate(key) {
+  try {
+    const data = JSON.parse(localStorage.getItem(key));
+    if (!data) return;
+    const c = data.client;
+    document.getElementById('clientName').value = c.name || '';
+    document.getElementById('clientPhone').value = c.phone || '';
+    document.getElementById('clientAddress').value = c.address || '';
+    document.getElementById('totalArea').value = c.area || '';
+    document.getElementById('roomCount').value = c.rooms || '3';
+    document.getElementById('estimateDate').value = c.date || todayStr();
+    if (c.housing) {
+      const ht = document.querySelector(`input[name=housingType][value="${c.housing}"]`);
+      if (ht) ht.checked = true;
+    }
+    if (c.pkg) {
+      const pm = { std:'pkgStd', comfort:'pkgComfort', comfortplus:'pkgComfortP' };
+      const pe = document.getElementById(pm[c.pkg]);
+      if (pe) pe.checked = true;
+    }
+    rooms = data.rooms || [];
+    roomIdCtr = rooms.reduce((m, r) => Math.max(m, r.id), 0);
+    state = data.state || {};
+    customCats = data.customCats || [];
+    customCatCtr = customCats.length;
+    // Ensure state for built-in items
+    allItems().forEach(item => {
+      if (!state[item.id]) state[item.id] = { qty: 0, price: item.price, on: false };
+    });
+    renderRooms();
+    renderEstimate();
+    updateSummary();
+    showToast('Смета загружена', 'success');
+  } catch (e) {
+    showToast('Ошибка загрузки', 'error');
+  }
+}
+
+function deleteSaved(key) {
+  if (!confirm('Удалить смету?')) return;
+  const idx = getSavedIndex().filter(s => s.key !== key);
+  localStorage.setItem('rp_index', JSON.stringify(idx));
+  localStorage.removeItem(key);
+  renderSaved();
+}
+
+function newEstimate() {
+  if (!confirm('Начать новую смету? Несохранённые данные будут потеряны.')) return;
+  ['clientName','clientPhone','clientAddress','totalArea'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('roomCount').value = '3';
+  document.getElementById('estimateDate').value = todayStr();
+  document.getElementById('htNew').checked = true;
+  document.getElementById('pkgStd').checked = true;
+  rooms = []; customCats = [];
+  state = {};
+  CATS.forEach(c => c.items.forEach(item => {
+    state[item.id] = { qty: 0, price: item.price, on: false };
+  }));
+  renderRooms();
+  renderEstimate();
+  updateSummary();
+}
+
+// ═══════════════════════════════════════
+// COPY TO CLIPBOARD
+// ═══════════════════════════════════════
+function copyToClipboard() {
+  const c = {
+    name: document.getElementById('clientName').value || '—',
+    phone: document.getElementById('clientPhone').value || '—',
+    address: document.getElementById('clientAddress').value || '—',
+    area: document.getElementById('totalArea').value || '—',
+    date: document.getElementById('estimateDate').value || '—',
+    pkg: getPkg(),
+  };
+  const pkgNames = { std:'Стандарт', comfort:'Комфорт', comfortplus:'Комфорт+' };
+  const line = '─'.repeat(55);
+
+  let t = `ПРЕДВАРИТЕЛЬНАЯ СМЕТА — RemontPro Almaty\n${line}\n`;
+  t += `Клиент:  ${c.name}\nТел.:    ${c.phone}\nАдрес:   ${c.address}\n`;
+  t += `Площадь: ${c.area} м²  |  Пакет: ${pkgNames[c.pkg]}  |  Дата: ${c.date}\n\n`;
+
+  let worksTotal = 0;
+  allCats().forEach(cat => {
+    const rows = cat.items.filter(i => state[i.id]?.on && state[i.id]?.qty > 0);
+    if (!rows.length) return;
+    t += `\n${cat.name.toUpperCase()}\n`;
+    rows.forEach(item => {
+      const st = state[item.id];
+      const tot = st.qty * st.price;
+      worksTotal += tot;
+      t += `  ${item.name.padEnd(42)} ${String(st.qty).padStart(7)} ${item.unit.padEnd(5)}  ${fmt(st.price).padStart(9)} ₸  =  ${fmt(tot)} ₸\n`;
+    });
+  });
+
+  const matPct = parseFloat(document.getElementById('matPct')?.value || MAT_PCT[c.pkg]);
+  const matOverride = parseFloat(document.getElementById('matOverride')?.value || '') || 0;
+  const matCost = matOverride > 0 ? matOverride : Math.round(worksTotal * matPct / 100);
+  const grand = worksTotal + matCost;
+  const area = parseFloat(c.area) || 0;
+
+  t += `\n${line}\n`;
+  t += `Итого работы:          ${fmt(worksTotal).padStart(12)} ₸\n`;
+  t += `Материалы (~${matPct}%):   ${fmt(matCost).padStart(12)} ₸\n`;
+  t += `${line}\n`;
+  t += `ИТОГО:                 ${fmt(grand).padStart(12)} ₸\n`;
+  if (area > 0) t += `Цена за м²:            ${fmt(Math.round(grand / area)).padStart(12)} ₸\n`;
+
+  navigator.clipboard.writeText(t)
+    .then(() => showToast('Скопировано в буфер обмена', 'success'))
+    .catch(() => showToast('Ошибка копирования', 'error'));
+}
+
+// ═══════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════
+function fmt(n) {
+  return Math.round(n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type;
+  requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('show')));
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ═══════════════════════════════════════
+// TAB SWITCHING
+// ═══════════════════════════════════════
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('pane' + id.charAt(0).toUpperCase() + id.slice(1)).classList.add('active');
+  btn.classList.add('active');
+
+  // Show/hide estimate header actions
+  const ea = document.getElementById('estimateActions');
+  if (ea) ea.style.display = id === 'smety' ? 'flex' : 'none';
+
+  if (id === 'clients') renderClientsTable();
+  if (id === 'contractors') renderContractorsTable();
+  if (id === 'suppliers') renderSuppliersTable();
+}
+
+function updateTabCounts() {
+  const cl = getLS('rp_clients').length;
+  const co = getLS('rp_contractors').length;
+  const su = getLS('rp_suppliers').length;
+  document.getElementById('tcClients').textContent = cl;
+  document.getElementById('tcContractors').textContent = co;
+  document.getElementById('tcSuppliers').textContent = su;
+}
+
+// ═══════════════════════════════════════
+// LOCAL STORAGE HELPERS
+// ═══════════════════════════════════════
+function getLS(key) {
+  try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; }
+}
+function setLS(key, val) {
+  localStorage.setItem(key, JSON.stringify(val));
+}
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+// ═══════════════════════════════════════
+// CLIENT STATUS BADGES
+// ═══════════════════════════════════════
+const CLIENT_STATUS_BADGE = {
+  'Новый':             'badge-blue',
+  'Замер назначен':    'badge-orange',
+  'Смета отправлена':  'badge-purple',
+  'Договор':           'badge-gold',
+  'В работе':          'badge-green',
+  'Завершён':          'badge-dkgreen',
+  'Отказ':             'badge-red',
+};
+const CONTRACTOR_STATUS_BADGE = {
+  'Свободен':  'badge-green',
+  'Занят':     'badge-orange',
+  'На паузе':  'badge-gray',
+};
+
+// ═══════════════════════════════════════
+// CLIENTS
+// ═══════════════════════════════════════
+let editClientId = null;
+
+function openClientForm(id) {
+  editClientId = id || null;
+  const wrap = document.getElementById('clientFormWrap');
+  const title = document.getElementById('clientFormTitle');
+  const delBtn = document.getElementById('clientDeleteBtn');
+  document.getElementById('cf_date').value = todayStr();
+
+  if (id) {
+    const c = getLS('rp_clients').find(x => x.id === id);
+    if (!c) return;
+    title.textContent = 'Редактировать клиента';
+    delBtn.style.display = 'inline-flex';
+    document.getElementById('cf_name').value = c.name || '';
+    document.getElementById('cf_phone').value = c.phone || '';
+    document.getElementById('cf_wa').value = c.wa || '';
+    document.getElementById('cf_wa_same').checked = c.wa_same || false;
+    document.getElementById('cf_email').value = c.email || '';
+    document.getElementById('cf_address').value = c.address || '';
+    document.getElementById('cf_area').value = c.area || '';
+    document.getElementById('cf_housing').value = c.housing || '';
+    document.getElementById('cf_pkg').value = c.pkg || '';
+    document.getElementById('cf_status').value = c.status || 'Новый';
+    document.getElementById('cf_source').value = c.source || '';
+    document.getElementById('cf_date').value = c.date || todayStr();
+    document.getElementById('cf_note').value = c.note || '';
+  } else {
+    title.textContent = 'Новый клиент';
+    delBtn.style.display = 'none';
+    ['cf_name','cf_phone','cf_wa','cf_email','cf_address','cf_area','cf_note'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('cf_wa_same').checked = false;
+    document.getElementById('cf_housing').value = '';
+    document.getElementById('cf_pkg').value = '';
+    document.getElementById('cf_status').value = 'Новый';
+    document.getElementById('cf_source').value = '';
+  }
+  wrap.style.display = 'block';
+  wrap.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function closeClientForm() {
+  document.getElementById('clientFormWrap').style.display = 'none';
+  editClientId = null;
+}
+
+function waSync() {
+  const same = document.getElementById('cf_wa_same').checked;
+  if (same) document.getElementById('cf_wa').value = document.getElementById('cf_phone').value;
+}
+
+function saveClient() {
+  const name = document.getElementById('cf_name').value.trim();
+  if (!name) { showToast('Введите ФИО', 'error'); return; }
+  const phone = document.getElementById('cf_phone').value.trim();
+  if (!phone) { showToast('Введите телефон', 'error'); return; }
+
+  const same = document.getElementById('cf_wa_same').checked;
+  const rec = {
+    id: editClientId || uid(),
+    name, phone,
+    wa: same ? phone : document.getElementById('cf_wa').value.trim(),
+    wa_same: same,
+    email: document.getElementById('cf_email').value.trim(),
+    address: document.getElementById('cf_address').value.trim(),
+    area: document.getElementById('cf_area').value.trim(),
+    housing: document.getElementById('cf_housing').value,
+    pkg: document.getElementById('cf_pkg').value,
+    status: document.getElementById('cf_status').value,
+    source: document.getElementById('cf_source').value,
+    date: document.getElementById('cf_date').value,
+    note: document.getElementById('cf_note').value.trim(),
+  };
+
+  let list = getLS('rp_clients');
+  if (editClientId) {
+    list = list.map(x => x.id === editClientId ? rec : x);
+    showToast('Клиент обновлён', 'success');
+  } else {
+    list.push(rec);
+    showToast('Клиент добавлен', 'success');
+  }
+  setLS('rp_clients', list);
+  closeClientForm();
+  renderClientsTable();
+  updateTabCounts();
+}
+
+function deleteClient() {
+  if (!editClientId) return;
+  if (!confirm('Удалить клиента?')) return;
+  let list = getLS('rp_clients').filter(x => x.id !== editClientId);
+  setLS('rp_clients', list);
+  closeClientForm();
+  renderClientsTable();
+  updateTabCounts();
+  showToast('Клиент удалён');
+}
+
+function renderClientsTable() {
+  const statusFilter = document.getElementById('clientStatusFilter').value;
+  const q = document.getElementById('clientSearch').value.toLowerCase();
+  let list = getLS('rp_clients');
+
+  if (statusFilter) list = list.filter(c => c.status === statusFilter);
+  if (q) list = list.filter(c =>
+    (c.name||'').toLowerCase().includes(q) || (c.phone||'').includes(q)
+  );
+
+  // Stats
+  const all = getLS('rp_clients');
+  const statuses = ['Новый','Замер назначен','Смета отправлена','Договор','В работе','Завершён','Отказ'];
+  document.getElementById('clientStats').innerHTML =
+    `<div class="crm-stat"><strong>${all.length}</strong> всего</div>` +
+    statuses.map(s => {
+      const cnt = all.filter(c => c.status === s).length;
+      if (!cnt) return '';
+      return `<div class="crm-stat"><span class="badge ${CLIENT_STATUS_BADGE[s]||'badge-gray'}">${s}</span> <strong>${cnt}</strong></div>`;
+    }).join('');
+
+  const tbody = document.getElementById('clientsTbody');
+  const empty = document.getElementById('clientsEmpty');
+
+  if (!list.length) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  tbody.innerHTML = list.map(c => `
+    <tr onclick="openClientForm('${c.id}')">
+      <td><strong>${esc(c.name)}</strong>${c.source ? `<br><span style="font-size:11px;color:var(--text-muted)">${esc(c.source)}</span>` : ''}</td>
+      <td>${esc(c.phone)}${c.wa && !c.wa_same ? `<br><span style="font-size:11px;color:var(--text-muted)">WA: ${esc(c.wa)}</span>` : ''}</td>
+      <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(c.address)}">${esc(c.address)||'—'}</td>
+      <td>${c.area ? c.area + ' м²' : '—'}</td>
+      <td>${c.pkg ? `<span class="badge badge-gold">${esc(c.pkg)}</span>` : '—'}</td>
+      <td><span class="badge ${CLIENT_STATUS_BADGE[c.status]||'badge-gray'}">${esc(c.status)}</span></td>
+      <td style="white-space:nowrap">${c.date||'—'}</td>
+      <td><button class="btn btn-outline btn-xs" onclick="event.stopPropagation();openClientForm('${c.id}')">✎</button></td>
+    </tr>
+  `).join('');
+}
+
+// ═══════════════════════════════════════
+// CONTRACTORS
+// ═══════════════════════════════════════
+let editContractorId = null;
+let contractorStarVal = 0;
+
+function setContractorStar(n) {
+  contractorStarVal = n;
+  document.getElementById('cof_rating').value = n;
+  const spans = document.querySelectorAll('#cof_stars_wrap span');
+  spans.forEach((s, i) => s.classList.toggle('active', i < n));
+}
+
+function openContractorForm(id) {
+  editContractorId = id || null;
+  const wrap = document.getElementById('contractorFormWrap');
+  const title = document.getElementById('contractorFormTitle');
+  const delBtn = document.getElementById('contractorDeleteBtn');
+
+  // reset checkboxes
+  document.querySelectorAll('#cof_specs input[type=checkbox]').forEach(cb => cb.checked = false);
+  contractorStarVal = 0;
+  document.querySelectorAll('#cof_stars_wrap span').forEach(s => s.classList.remove('active'));
+  document.getElementById('cof_rating').value = 0;
+
+  if (id) {
+    const c = getLS('rp_contractors').find(x => x.id === id);
+    if (!c) return;
+    title.textContent = 'Редактировать подрядчика';
+    delBtn.style.display = 'inline-flex';
+    document.getElementById('cof_name').value = c.name || '';
+    document.getElementById('cof_phone').value = c.phone || '';
+    document.getElementById('cof_rate').value = c.rate || '';
+    document.getElementById('cof_rate_unit').value = c.rate_unit || '₸/день';
+    document.getElementById('cof_status').value = c.status || 'Свободен';
+    document.getElementById('cof_current').value = c.current || '';
+    document.getElementById('cof_note').value = c.note || '';
+    setContractorStar(c.rating || 0);
+    const specs = c.specs || [];
+    document.querySelectorAll('#cof_specs input[type=checkbox]').forEach(cb => {
+      cb.checked = specs.includes(cb.value);
+    });
+  } else {
+    title.textContent = 'Новый подрядчик';
+    delBtn.style.display = 'none';
+    ['cof_name','cof_phone','cof_rate','cof_current','cof_note'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('cof_rate_unit').value = '₸/день';
+    document.getElementById('cof_status').value = 'Свободен';
+  }
+  wrap.style.display = 'block';
+  wrap.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function closeContractorForm() {
+  document.getElementById('contractorFormWrap').style.display = 'none';
+  editContractorId = null;
+}
+
+function saveContractor() {
+  const name = document.getElementById('cof_name').value.trim();
+  if (!name) { showToast('Введите ФИО / название', 'error'); return; }
+  const specs = [...document.querySelectorAll('#cof_specs input[type=checkbox]:checked')].map(cb => cb.value);
+  const rec = {
+    id: editContractorId || uid(),
+    name,
+    phone: document.getElementById('cof_phone').value.trim(),
+    specs,
+    rate: document.getElementById('cof_rate').value.trim(),
+    rate_unit: document.getElementById('cof_rate_unit').value,
+    rating: parseInt(document.getElementById('cof_rating').value) || 0,
+    status: document.getElementById('cof_status').value,
+    current: document.getElementById('cof_current').value.trim(),
+    note: document.getElementById('cof_note').value.trim(),
+  };
+  let list = getLS('rp_contractors');
+  if (editContractorId) {
+    list = list.map(x => x.id === editContractorId ? rec : x);
+    showToast('Подрядчик обновлён', 'success');
+  } else {
+    list.push(rec);
+    showToast('Подрядчик добавлен', 'success');
+  }
+  setLS('rp_contractors', list);
+  closeContractorForm();
+  renderContractorsTable();
+  updateTabCounts();
+}
+
+function deleteContractor() {
+  if (!editContractorId) return;
+  if (!confirm('Удалить подрядчика?')) return;
+  setLS('rp_contractors', getLS('rp_contractors').filter(x => x.id !== editContractorId));
+  closeContractorForm();
+  renderContractorsTable();
+  updateTabCounts();
+  showToast('Подрядчик удалён');
+}
+
+function renderContractorsTable() {
+  const specF = document.getElementById('contractorSpecFilter').value;
+  const statusF = document.getElementById('contractorStatusFilter').value;
+  const q = document.getElementById('contractorSearch').value.toLowerCase();
+  let list = getLS('rp_contractors');
+  if (specF) list = list.filter(c => (c.specs||[]).includes(specF));
+  if (statusF) list = list.filter(c => c.status === statusF);
+  if (q) list = list.filter(c => (c.name||'').toLowerCase().includes(q) || (c.phone||'').includes(q));
+
+  const tbody = document.getElementById('contractorsTbody');
+  const empty = document.getElementById('contractorsEmpty');
+
+  if (!list.length) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  tbody.innerHTML = list.map(c => {
+    const stars = '★'.repeat(c.rating||0) + '<span class="empty">' + '★'.repeat(5-(c.rating||0)) + '</span>';
+    const tags = (c.specs||[]).map(s => `<span class="tag">${esc(s)}</span>`).join('');
+    const rate = c.rate ? `${fmt(c.rate)} ${esc(c.rate_unit||'₸/день')}` : '—';
+    return `<tr onclick="openContractorForm('${c.id}')">
+      <td><strong>${esc(c.name)}</strong>${c.current ? `<br><span style="font-size:11px;color:var(--text-muted)">${esc(c.current)}</span>` : ''}</td>
+      <td>${esc(c.phone)||'—'}</td>
+      <td>${tags||'—'}</td>
+      <td style="white-space:nowrap">${rate}</td>
+      <td><span class="stars">${stars}</span></td>
+      <td><span class="badge ${CONTRACTOR_STATUS_BADGE[c.status]||'badge-gray'}">${esc(c.status)}</span></td>
+      <td><button class="btn btn-outline btn-xs" onclick="event.stopPropagation();openContractorForm('${c.id}')">✎</button></td>
+    </tr>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════
+// SUPPLIERS
+// ═══════════════════════════════════════
+let editSupplierId = null;
+
+function openSupplierForm(id) {
+  editSupplierId = id || null;
+  const wrap = document.getElementById('supplierFormWrap');
+  const title = document.getElementById('supplierFormTitle');
+  const delBtn = document.getElementById('supplierDeleteBtn');
+
+  document.querySelectorAll('#sf_cats input[type=checkbox]').forEach(cb => cb.checked = false);
+
+  if (id) {
+    const s = getLS('rp_suppliers').find(x => x.id === id);
+    if (!s) return;
+    title.textContent = 'Редактировать поставщика';
+    delBtn.style.display = 'inline-flex';
+    document.getElementById('sf_company').value = s.company || '';
+    document.getElementById('sf_contact').value = s.contact || '';
+    document.getElementById('sf_phone').value = s.phone || '';
+    document.getElementById('sf_payment').value = s.payment || '';
+    document.getElementById('sf_discount').value = s.discount || '';
+    document.getElementById('sf_address').value = s.address || '';
+    document.getElementById('sf_note').value = s.note || '';
+    const cats = s.cats || [];
+    document.querySelectorAll('#sf_cats input[type=checkbox]').forEach(cb => {
+      cb.checked = cats.includes(cb.value);
+    });
+  } else {
+    title.textContent = 'Новый поставщик';
+    delBtn.style.display = 'none';
+    ['sf_company','sf_contact','sf_phone','sf_discount','sf_address','sf_note'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('sf_payment').value = '';
+  }
+  wrap.style.display = 'block';
+  wrap.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function closeSupplierForm() {
+  document.getElementById('supplierFormWrap').style.display = 'none';
+  editSupplierId = null;
+}
+
+function saveSupplier() {
+  const company = document.getElementById('sf_company').value.trim();
+  if (!company) { showToast('Введите название компании', 'error'); return; }
+  const cats = [...document.querySelectorAll('#sf_cats input[type=checkbox]:checked')].map(cb => cb.value);
+  const rec = {
+    id: editSupplierId || uid(),
+    company,
+    contact: document.getElementById('sf_contact').value.trim(),
+    phone: document.getElementById('sf_phone').value.trim(),
+    cats,
+    payment: document.getElementById('sf_payment').value,
+    discount: document.getElementById('sf_discount').value.trim(),
+    address: document.getElementById('sf_address').value.trim(),
+    note: document.getElementById('sf_note').value.trim(),
+  };
+  let list = getLS('rp_suppliers');
+  if (editSupplierId) {
+    list = list.map(x => x.id === editSupplierId ? rec : x);
+    showToast('Поставщик обновлён', 'success');
+  } else {
+    list.push(rec);
+    showToast('Поставщик добавлен', 'success');
+  }
+  setLS('rp_suppliers', list);
+  closeSupplierForm();
+  renderSuppliersTable();
+  updateTabCounts();
+}
+
+function deleteSupplier() {
+  if (!editSupplierId) return;
+  if (!confirm('Удалить поставщика?')) return;
+  setLS('rp_suppliers', getLS('rp_suppliers').filter(x => x.id !== editSupplierId));
+  closeSupplierForm();
+  renderSuppliersTable();
+  updateTabCounts();
+  showToast('Поставщик удалён');
+}
+
+function renderSuppliersTable() {
+  const catF = document.getElementById('supplierCatFilter').value;
+  const q = document.getElementById('supplierSearch').value.toLowerCase();
+  let list = getLS('rp_suppliers');
+  if (catF) list = list.filter(s => (s.cats||[]).includes(catF));
+  if (q) list = list.filter(s =>
+    (s.company||'').toLowerCase().includes(q) ||
+    (s.contact||'').toLowerCase().includes(q) ||
+    (s.phone||'').includes(q)
+  );
+
+  const tbody = document.getElementById('suppliersTbody');
+  const empty = document.getElementById('suppliersEmpty');
+
+  if (!list.length) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  tbody.innerHTML = list.map(s => {
+    const tags = (s.cats||[]).map(c => `<span class="tag">${esc(c)}</span>`).join('');
+    return `<tr onclick="openSupplierForm('${s.id}')">
+      <td><strong>${esc(s.company)}</strong>${s.address ? `<br><span style="font-size:11px;color:var(--text-muted)">${esc(s.address)}</span>` : ''}</td>
+      <td>${esc(s.contact)||'—'}</td>
+      <td>${esc(s.phone)||'—'}</td>
+      <td>${tags||'—'}</td>
+      <td>${s.discount ? s.discount + '%' : '—'}</td>
+      <td>${s.payment ? `<span class="badge badge-blue">${esc(s.payment)}</span>` : '—'}</td>
+      <td><button class="btn btn-outline btn-xs" onclick="event.stopPropagation();openSupplierForm('${s.id}')">✎</button></td>
+    </tr>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════
+// DEMO DATA
+// ═══════════════════════════════════════
+function loadDemoData() {
+  const demoClients = [
+    {id:uid(),name:'Айгерим Сатпаева',phone:'+7 (701) 234-56-78',wa:'+7 (701) 234-56-78',wa_same:true,email:'aigerim.s@mail.kz',address:'мкр. Самал-2, д.34, кв.12',area:'78',housing:'Вторичка',pkg:'Комфорт',status:'В работе',source:'Instagram',date:'2026-02-15',note:'Просит тёплый пол в детской. Бригада Ерлана на объекте.'},
+    {id:uid(),name:'Марат Досмуханов',phone:'+7 (707) 891-23-45',wa:'+7 (707) 891-23-45',wa_same:true,email:'marat.d@gmail.com',address:'ЖК "Алма Сити", блок B, кв.305',area:'92',housing:'Новостройка',pkg:'Комфорт+',status:'Договор',source:'Google',date:'2026-03-01',note:'Черновая отделка. Хочет дизайн-проект в скандинавском стиле.'},
+    {id:uid(),name:'Динара Ержанова',phone:'+7 (702) 345-67-89',wa:'+7 (702) 345-67-89',wa_same:true,email:'',address:'ул. Тимирязева 42, кв.7',area:'55',housing:'Вторичка',pkg:'Стандарт',status:'Замер назначен',source:'2ГИС',date:'2026-03-08',note:'Замер 12 марта в 14:00. Нужно поменять проводку.'},
+    {id:uid(),name:'Олег и Наталья Ким',phone:'+7 (700) 567-89-01',wa:'+7 (700) 567-89-01',wa_same:true,email:'oleg.kim@inbox.kz',address:'ЖК "Гранд Астория", кв.1204',area:'120',housing:'Новостройка',pkg:'Комфорт+',status:'Смета отправлена',source:'Рекомендация',date:'2026-03-05',note:'Рекомендовали Айгерим. Ждут утверждения сметы до 15 марта.'},
+    {id:uid(),name:'Ерболат Касымов',phone:'+7 (708) 123-45-67',wa:'+7 (708) 123-45-67',wa_same:true,email:'erbolat.k@mail.ru',address:'мкр. Коктем-2, д.15, кв.43',area:'65',housing:'Вторичка',pkg:'Комфорт',status:'Завершён',source:'Instagram',date:'2025-12-10',note:'Сдан 20 февраля. Клиент доволен, оставил отзыв. Гарантийный акт подписан.'},
+    {id:uid(),name:'Асель Нурланова',phone:'+7 (705) 678-90-12',wa:'+7 (705) 678-90-12',wa_same:true,email:'asel.n@gmail.com',address:'ЖК "Премьера", блок А, кв.78',area:'45',housing:'Новостройка',pkg:'Стандарт',status:'Новый',source:'Instagram',date:'2026-03-10',note:'Оставила заявку через лендинг. Перезвонить.'},
+    {id:uid(),name:'Тимур Ахметов',phone:'+7 (777) 234-56-78',wa:'+7 (777) 234-56-78',wa_same:true,email:'timur.a@corp.kz',address:'пр. Аль-Фараби 77, кв.301',area:'140',housing:'Вторичка',pkg:'Комфорт+',status:'В работе',source:'Google',date:'2026-01-20',note:'4-комн. Полный демонтаж + перепланировка. Срок до 15 апреля.'},
+    {id:uid(),name:'Гульнара Исабекова',phone:'+7 (701) 890-12-34',wa:'+7 (701) 890-12-34',wa_same:true,email:'',address:'ул. Жандосова 58, кв.19',area:'62',housing:'Вторичка',pkg:'Стандарт',status:'Отказ',source:'WhatsApp',date:'2026-02-28',note:'Отказ — нашла дешевле. Предложить скидку при повторном обращении.'},
+    {id:uid(),name:'Руслан Бекмуратов',phone:'+7 (706) 456-78-90',wa:'+7 (706) 456-78-90',wa_same:true,email:'ruslan.b@bk.ru',address:'ЖК "Столичный", корпус 3, кв.512',area:'85',housing:'Новостройка',pkg:'Комфорт',status:'Замер назначен',source:'Рекомендация',date:'2026-03-09',note:'Замер 13 марта в 10:00. Рекомендовал коллега Олега.'},
+    {id:uid(),name:'Жанна Мухамеджанова',phone:'+7 (702) 111-22-33',wa:'+7 (702) 111-22-33',wa_same:true,email:'zhanna.m@mail.kz',address:'мкр. Аксай-3а, д.28, кв.64',area:'72',housing:'Вторичка',pkg:'Комфорт',status:'В работе',source:'2ГИС',date:'2026-02-01',note:'Ванная + кухня + 2 комнаты. Бригада Нурлана. Сдача ориентир — конец марта.'},
+  ];
+
+  const demoContractors = [
+    {id:uid(),name:'Ерлан Сагындыков',phone:'+7 (707) 100-20-30',specs:['Штукатурка','Плитка','Покраска','Гипсокартон'],rate:'18 000 ₸/день',rating:5,status:'Занят',object:'мкр. Самал-2 (Сатпаева)',note:'Лучший штукатур. Работает с 2019 года. Бригада 3 человека.'},
+    {id:uid(),name:'Нурлан Абдикаримов',phone:'+7 (708) 200-30-40',specs:['Универсал','Полы','Потолки','Демонтаж'],rate:'15 000 ₸/день',rating:4,status:'Занят',object:'мкр. Аксай-3а (Мухамеджанова)',note:'Надёжный универсал. Бригада 2 человека.'},
+    {id:uid(),name:'Алексей Пак',phone:'+7 (701) 300-40-50',specs:['Электрика'],rate:'20 000 ₸/день',rating:5,status:'Свободен',object:'',note:'Электрик высшей категории. Работает один. Лицензия КЗ.'},
+    {id:uid(),name:'Бауыржан Тлеубаев',phone:'+7 (705) 400-50-60',specs:['Сантехника'],rate:'17 000 ₸/день',rating:4,status:'Свободен',object:'',note:'Сантехник. Специализация: разводка, тёплые полы, бойлеры.'},
+    {id:uid(),name:'Дмитрий Ли',phone:'+7 (700) 500-60-70',specs:['Плитка','Полы'],rate:'5 500 ₸/м²',rating:5,status:'Занят',object:'пр. Аль-Фараби 77 (Ахметов)',note:'Мастер по плитке и керамограниту. Работает с напарником. Идеальная укладка.'},
+    {id:uid(),name:'Серик Оспанов',phone:'+7 (777) 600-70-80',specs:['Потолки','Гипсокартон'],rate:'14 000 ₸/день',rating:4,status:'Свободен',object:'',note:'Натяжные потолки и гипсокартон. Привозит своё оборудование.'},
+    {id:uid(),name:'Андрей Волков',phone:'+7 (706) 700-80-90',specs:['Покраска','Обои'],rate:'12 000 ₸/день',rating:3,status:'На паузе',object:'',note:'Маляр. Сейчас на больничном до конца марта.'},
+    {id:uid(),name:'Арман Жумабеков',phone:'+7 (702) 800-90-01',specs:['Двери','Демонтаж','Универсал'],rate:'16 000 ₸/день',rating:4,status:'Свободен',object:'',note:'Установка дверей, демонтаж. Бригада 2 человека. Свой инструмент.'},
+  ];
+
+  const demoSuppliers = [
+    {id:uid(),company:'ТОО "Кнауф Казахстан"',contact:'Аскар Жумагалиев',phone:'+7 (727) 312-45-67',categories:['Сухие смеси'],address:'ул. Суюнбая 89, склад 4',payment:'Постоплата',discount:'12',note:'Официальный дистрибьютор Knauf. Гипс, штукатурка, шпатлёвка. Доставка бесплатно от 500К.'},
+    {id:uid(),company:'Alma Tile (ИП Кенесбаев)',contact:'Ринат Кенесбаев',phone:'+7 (701) 555-66-77',categories:['Плитка/керамогранит'],address:'ул. Розыбакиева 247, шоурум',payment:'Предоплата',discount:'8',note:'Керамогранит Турция/Испания. Хорошие цены на объёмы от 50 м². Есть доставка.'},
+    {id:uid(),company:'Laminate City',contact:'Ольга Ким',phone:'+7 (707) 888-99-00',categories:['Ламинат/паркет'],address:'пр. Райымбека 212',payment:'Рассрочка',discount:'10',note:'Ламинат Quick-Step, Egger, AGT. Рассрочка без % на 3 месяца. Подрезка бесплатно.'},
+    {id:uid(),company:'ТОО "СтройМаркет Алматы"',contact:'Жандос Муканов',phone:'+7 (727) 250-30-40',categories:['Сухие смеси','Краска','Обои','Инструмент'],address:'ул. Толе Би 301, ТЦ "СтройМир"',payment:'Постоплата',discount:'5',note:'Большой строительный магазин. Всё в одном месте. Постоплата для постоянных клиентов.'},
+    {id:uid(),company:'ElektroKZ',contact:'Владимир Цой',phone:'+7 (708) 111-22-33',categories:['Электрика'],address:'ул. Сейфуллина 404',payment:'Предоплата',discount:'15',note:'Провода, автоматы, розетки Legrand/Schneider. Скидка 15% на объёмы от 200К. Доставка в день заказа.'},
+    {id:uid(),company:'Santeh Pro',contact:'Марат Исин',phone:'+7 (700) 444-55-66',categories:['Сантехника'],address:'ул. Шевченко 120',payment:'Рассрочка',discount:'7',note:'Grohe, Hansgrohe, Roca. Унитазы, ванны, смесители. Рассрочка 0% на 2 месяца.'},
+    {id:uid(),company:'Door Master',contact:'Игорь Петров',phone:'+7 (705) 777-88-99',categories:['Двери'],address:'пр. Абая 150, ТД "Двери"',payment:'Предоплата',discount:'10',note:'Межкомнатные двери: экошпон, массив, стекло. Замер бесплатно. Срок поставки 5-7 дней.'},
+    {id:uid(),company:'Ceiling Group',contact:'Данияр Аманжолов',phone:'+7 (702) 333-44-55',categories:['Потолки'],address:'ул. Макатаева 117',payment:'Постоплата',discount:'',note:'Натяжные потолки: матовые, глянцевые, сатин. Монтаж включён. Гарантия 10 лет.'},
+  ];
+
+  setLS('rp_clients', demoClients);
+  setLS('rp_contractors', demoContractors);
+  setLS('rp_suppliers', demoSuppliers);
+
+  renderClientsTable();
+  renderContractorsTable();
+  renderSuppliersTable();
+  updateTabCounts();
+  showToast('Демо-данные загружены', 'success');
+}
+
+// Init CRM on page load
+document.addEventListener('DOMContentLoaded', () => {
+  // Load demo data if all sections are empty
+  if (!getLS('rp_clients').length && !getLS('rp_contractors').length && !getLS('rp_suppliers').length) {
+    loadDemoData();
+  }
+  renderClientsTable();
+  renderContractorsTable();
+  renderSuppliersTable();
+  updateTabCounts();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ремонт квартир в Алматы под ключ. Фиксированная цена, гарантия 2 года, 50+ объектов. Стандарт от 90 000 ₸/м².">
+<meta name="keywords" content="ремонт квартир Алматы, ремонт под ключ, отделка квартир Алматы, ремонт новостройка Алматы">
+<meta property="og:title" content="RemontPro Алматы — Ремонт квартир под ключ">
+<meta property="og:description" content="Фиксированная цена. Гарантия 2 года. 50+ объектов. Звоните!">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1a365d">
+<title>RemontPro Алматы — Ремонт квартир под ключ</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231a365d'/><path d='M8 22 L16 8 L24 22 Z' fill='%23c9963b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--blue:#1a365d;
+--blue-mid:#1e4080;
+--blue-light:#2a5298;
+--gold:#c9963b;
+--gold-light:#e0b05a;
+--white:#ffffff;
+--gray-50:#f8f9fa;
+--gray-100:#f1f3f5;
+--gray-200:#e9ecef;
+--gray-400:#adb5bd;
+--gray-600:#6c757d;
+--gray-800:#343a40;
+--text:#1c2b3a;
+--radius:12px;
+--radius-lg:20px;
+--shadow:0 4px 24px rgba(26,54,93,0.10);
+--shadow-lg:0 8px 40px rgba(26,54,93,0.16);
+--transition:0.3s ease;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',sans-serif;color:var(--text);background:var(--white);overflow-x:hidden;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;font-family:inherit}
+
+/* UTILITIES */
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.section{padding:48px 0}
+.section--gray{background:var(--gray-50)}
+.section-title{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;color:var(--blue);line-height:1.2;margin-bottom:12px}
+.section-subtitle{font-size:1rem;color:var(--gray-600);max-width:560px}
+.section-header{margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:8px;font-size:1rem;font-weight:600;transition:var(--transition);line-height:1}
+.btn-primary{background:var(--gold);color:var(--white)}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.btn-outline:hover{background:var(--blue);color:var(--white)}
+.btn-lg{padding:18px 36px;font-size:1.1rem}
+.btn-full{width:100%}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(26,54,93,0.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 0;transition:var(--transition)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-logo{font-size:1.25rem;font-weight:800;color:var(--white);letter-spacing:-0.02em}
+.nav-logo span{color:var(--gold)}
+.nav-cta{padding:10px 20px;font-size:0.9rem}
+.lang-wrap{position:relative}
+.lang-btn{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:6px;padding:6px 12px;font-size:0.8rem;font-weight:600;color:rgba(255,255,255,0.85);cursor:pointer;transition:var(--transition);letter-spacing:0.03em}
+.lang-btn:hover{background:rgba(255,255,255,0.18)}
+.lang-btn svg{transition:transform 0.2s ease}
+.lang-wrap.open .lang-btn svg{transform:rotate(180deg)}
+.lang-dropdown{position:absolute;top:calc(100% + 6px);right:0;background:var(--white);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.15);overflow:hidden;opacity:0;visibility:hidden;transform:translateY(-6px);transition:all 0.2s ease;min-width:120px;z-index:1001}
+.lang-wrap.open .lang-dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+.lang-option{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:0.82rem;font-weight:500;color:var(--text);cursor:pointer;transition:background 0.15s ease;border:none;width:100%;text-align:left;background:transparent;font-family:inherit}
+.lang-option:hover{background:var(--gray-100)}
+.lang-option.active{color:var(--blue);font-weight:700}
+
+/* HERO */
+.hero{min-height:100vh;min-height:100svh;background:linear-gradient(135deg,#0f2340 0%,#1a365d 50%,#1e4080 100%);display:flex;align-items:center;position:relative;overflow:hidden;padding-top:70px}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 40%,rgba(201,150,59,0.12) 0%,transparent 70%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%)}
+.hero-inner{position:relative;z-index:1;padding:40px 0}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,150,59,0.15);border:1px solid rgba(201,150,59,0.4);border-radius:100px;padding:6px 16px;font-size:0.8rem;font-weight:600;color:var(--gold);margin-bottom:24px;letter-spacing:0.04em;text-transform:uppercase}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:20px;letter-spacing:-0.02em}
+.hero h1 span{color:var(--gold)}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.2rem);color:rgba(255,255,255,0.78);max-width:540px;margin-bottom:36px;line-height:1.7}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:32px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:20px}
+.trust-badge{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.88);font-size:0.88rem;font-weight:500}
+.trust-icon{width:36px;height:36px;background:rgba(201,150,59,0.18);border:1px solid rgba(201,150,59,0.35);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* PAIN POINTS */
+.pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.pain-card{background:var(--white);border:1.5px solid var(--gray-200);border-radius:var(--radius);padding:28px;transition:var(--transition);position:relative;overflow:hidden}
+.pain-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.4s ease}
+.pain-card:hover{border-color:var(--gold);box-shadow:var(--shadow);transform:translateY(-2px)}
+.pain-card:hover::before{transform:scaleX(1)}
+.pain-icon{width:48px;height:48px;background:linear-gradient(135deg,#1a365d,#2a5298);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.pain-problem{font-size:0.78rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px}
+.pain-solution-label{font-size:0.75rem;color:var(--gray-600);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.04em}
+.pain-title{font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:10px}
+.pain-solution{font-size:0.9rem;color:var(--gray-600);line-height:1.6}
+
+/* PACKAGES */
+.packages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:start}
+.package-card{background:var(--white);border:2px solid var(--gray-200);border-radius:var(--radius-lg);padding:32px;position:relative;transition:var(--transition)}
+.package-card.featured{border-color:var(--blue);box-shadow:var(--shadow-lg);transform:scale(1.02)}
+.package-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--white);font-size:0.75rem;font-weight:700;padding:5px 18px;border-radius:100px;white-space:nowrap;letter-spacing:0.04em;text-transform:uppercase}
+.package-name{font-size:1.25rem;font-weight:800;color:var(--blue);margin-bottom:6px}
+.package-price{font-size:2rem;font-weight:800;color:var(--text);line-height:1;margin-bottom:4px}
+.package-price span{font-size:0.9rem;font-weight:400;color:var(--gray-600)}
+.package-duration{font-size:0.82rem;color:var(--gray-600);margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--gray-200)}
+.package-features{list-style:none;margin-bottom:28px}
+.package-features li{display:flex;align-items:flex-start;gap:10px;font-size:0.9rem;color:var(--gray-800);padding:5px 0}
+.check-icon{width:18px;height:18px;background:var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+
+/* CALCULATOR */
+.calc-wrap{background:var(--white);border-radius:var(--radius-lg);padding:40px;box-shadow:var(--shadow-lg);max-width:720px;margin:0 auto}
+.calc-row{margin-bottom:28px}
+.calc-label{font-size:0.9rem;font-weight:600;color:var(--text);margin-bottom:12px;display:flex;justify-content:space-between}
+.calc-label span{color:var(--blue);font-size:1rem;font-weight:700}
+input[type=range]{width:100%;height:6px;border-radius:3px;appearance:none;-webkit-appearance:none;background:linear-gradient(to right,var(--blue) 0%,var(--blue) var(--pct,30%),var(--gray-200) var(--pct,30%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--white);border:3px solid var(--blue);box-shadow:0 2px 8px rgba(26,54,93,0.25);cursor:pointer}
+.calc-btns{display:flex;gap:10px;flex-wrap:wrap}
+.calc-btn{flex:1;min-width:90px;padding:12px 16px;border-radius:8px;border:2px solid var(--gray-200);font-size:0.9rem;font-weight:600;color:var(--gray-800);background:var(--white);transition:var(--transition)}
+.calc-btn.active{border-color:var(--blue);background:var(--blue);color:var(--white)}
+.calc-toggle{display:grid;grid-template-columns:1fr 1fr;border-radius:8px;overflow:hidden;border:2px solid var(--gray-200)}
+.calc-toggle-btn{padding:12px;font-size:0.9rem;font-weight:600;color:var(--gray-800);background:var(--white);transition:var(--transition);border:none}
+.calc-toggle-btn.active{background:var(--blue);color:var(--white)}
+.calc-result{background:linear-gradient(135deg,var(--blue),var(--blue-light));border-radius:var(--radius);padding:28px;text-align:center;margin-top:8px}
+.calc-result-label{font-size:0.85rem;color:rgba(255,255,255,0.75);margin-bottom:6px;font-weight:500}
+.calc-result-price{font-size:clamp(1.6rem,5vw,2.4rem);font-weight:800;color:var(--white);line-height:1;margin-bottom:4px}
+.calc-result-note{font-size:0.8rem;color:rgba(255,255,255,0.6);margin-bottom:24px}
+
+/* PROCESS */
+.process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;position:relative}
+.process-grid::before{content:'';position:absolute;top:32px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,var(--blue),var(--gold));z-index:0;display:none}
+@media(min-width:768px){.process-grid::before{display:block}}
+.process-step{text-align:center;position:relative;z-index:1}
+.step-num{width:64px;height:64px;border-radius:50%;background:var(--blue);color:var(--white);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;position:relative}
+.step-num-inner{font-size:1.3rem;font-weight:800;color:var(--white)}
+.step-icon{position:absolute;bottom:-4px;right:-4px;width:24px;height:24px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.process-step h4{font-size:0.95rem;font-weight:700;color:var(--blue);margin-bottom:6px}
+.process-step p{font-size:0.82rem;color:var(--gray-600);line-height:1.5}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.gallery-card{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.gallery-pair{display:grid;grid-template-columns:1fr 1fr;height:220px}
+.gallery-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:0.85rem;font-weight:600}
+.gallery-before{background:linear-gradient(135deg,#8b9bb4,#a8b8cc);color:var(--white)}
+.gallery-after{background:linear-gradient(135deg,var(--blue),var(--blue-light));color:var(--white)}
+.gallery-tag{font-size:1.3rem;font-weight:800;opacity:0.9}
+.gallery-meta{padding:14px 16px;background:var(--white);border:1px solid var(--gray-200);border-top:none;border-radius:0 0 var(--radius) var(--radius)}
+.gallery-meta strong{font-size:0.9rem;color:var(--text)}
+.gallery-meta span{font-size:0.8rem;color:var(--gray-600)}
+
+/* REVIEWS */
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}
+.review-card{background:var(--white);border:1.5px solid var(--gray-200);border-radius:var(--radius);padding:24px;transition:var(--transition)}
+.review-card:hover{border-color:var(--gold);box-shadow:var(--shadow)}
+.review-stars{display:flex;gap:3px;margin-bottom:12px}
+.star{color:var(--gold);font-size:1rem}
+.review-text{font-size:0.9rem;color:var(--gray-800);line-height:1.7;margin-bottom:16px;font-style:italic}
+.review-author{display:flex;align-items:center;gap:12px}
+.review-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;color:var(--white);flex-shrink:0}
+.review-name{font-size:0.9rem;font-weight:700;color:var(--text)}
+.review-info{font-size:0.78rem;color:var(--gray-600)}
+
+/* GUARANTEES */
+.guarantees-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.guarantee-card{background:var(--white);border-radius:var(--radius-lg);padding:24px 22px;text-align:center;box-shadow:var(--shadow);border-top:3px solid var(--gold)}
+.guarantee-icon-wrap{width:56px;height:56px;background:linear-gradient(135deg,var(--blue),var(--blue-light));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.guarantee-card h3{font-size:1.1rem;font-weight:800;color:var(--blue);margin-bottom:10px}
+.guarantee-card p{font-size:0.88rem;color:var(--gray-600);line-height:1.7}
+
+/* FAQ */
+.faq-list{max-width:760px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--gray-200);overflow:hidden}
+.faq-question{width:100%;text-align:left;padding:20px 0;font-size:1rem;font-weight:600;color:var(--text);background:transparent;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:color var(--transition)}
+.faq-question:hover{color:var(--blue)}
+.faq-arrow{width:24px;height:24px;border-radius:50%;background:var(--gray-100);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform var(--transition),background var(--transition)}
+.faq-item.open .faq-arrow{transform:rotate(180deg);background:var(--blue)}
+.faq-item.open .faq-arrow svg{stroke:var(--white)}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height 0.4s ease}
+.faq-answer-inner{padding:0 0 20px;font-size:0.92rem;color:var(--gray-600);line-height:1.8}
+
+/* CONTACT */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+@media(max-width:720px){.contact-wrap{grid-template-columns:1fr}}
+.contact-info h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;color:var(--white);margin-bottom:12px}
+.contact-info p{color:rgba(255,255,255,0.75);margin-bottom:32px}
+.contact-item{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.contact-item-icon{width:32px;height:32px;background:rgba(201,150,59,0.15);border:1px solid rgba(201,150,59,0.25);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-item-text{font-size:0.9rem;color:rgba(255,255,255,0.9)}
+.contact-item-text strong{display:block;color:var(--white);font-size:1rem}
+.whatsapp-btn{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:var(--white);padding:12px 22px;border-radius:8px;font-size:0.9rem;font-weight:600;margin-top:16px;transition:var(--transition)}
+.whatsapp-btn:hover{background:#1ebc59;transform:translateY(-1px)}
+.contact-form{background:var(--white);border-radius:var(--radius-lg);padding:36px}
+.form-title{font-size:1.2rem;font-weight:800;color:var(--blue);margin-bottom:6px}
+.form-sub{font-size:0.85rem;color:var(--gray-600);margin-bottom:24px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:0.85rem;font-weight:600;color:var(--text);margin-bottom:6px}
+.form-group input,
+.form-group select{width:100%;padding:12px 16px;border:1.5px solid var(--gray-200);border-radius:8px;font-size:0.95rem;font-family:inherit;color:var(--text);background:var(--white);transition:border-color var(--transition);outline:none}
+.form-group input:focus,
+.form-group select:focus{border-color:var(--blue)}
+.form-success{display:none;text-align:center;padding:24px;background:linear-gradient(135deg,var(--blue),var(--blue-light));border-radius:var(--radius);color:var(--white)}
+.form-success h4{font-size:1.1rem;font-weight:700;margin-bottom:6px}
+.form-success p{font-size:0.9rem;opacity:0.85}
+
+/* FOOTER */
+footer{background:#0f2340;padding:40px 0 24px}
+.footer-inner{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;margin-bottom:32px}
+.footer-brand{font-size:1.25rem;font-weight:800;color:var(--white)}
+.footer-brand span{color:var(--gold)}
+.footer-brand p{font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:6px;font-weight:400;max-width:240px}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-links a{font-size:0.85rem;color:rgba(255,255,255,0.6);transition:color var(--transition)}
+.footer-links a:hover{color:var(--gold)}
+.footer-social{display:flex;gap:12px}
+.social-btn{width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+.social-btn:hover{background:var(--gold)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;font-size:0.8rem;color:rgba(255,255,255,0.35);text-align:center}
+
+/* STICKY CTA (mobile) */
+.sticky-cta{position:fixed;bottom:0;left:0;right:0;z-index:999;background:var(--white);border-top:1px solid var(--gray-200);padding:12px 16px;display:none;gap:10px}
+@media(max-width:640px){.sticky-cta{display:flex}}
+.sticky-cta .btn{flex:1;font-size:0.85rem;padding:12px 12px}
+
+/* RESPONSIVE */
+@media(max-width:900px){.packages-grid{gap:16px}.package-card.featured{transform:none}}
+@media(max-width:640px){
+  .section{padding:36px 0}
+  .hero-inner{padding:40px 0}
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{text-align:center}
+  .hero-trust{gap:14px}
+  .calc-wrap{padding:24px 16px}
+  .contact-form{padding:24px 20px}
+  .pain-grid{grid-template-columns:1fr}
+  body{padding-bottom:64px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container nav-inner">
+    <div class="nav-logo">Remont<span>Pro</span></div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="lang-wrap" id="langWrap">
+        <button class="lang-btn" id="langBtn">
+          RU
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="lang-dropdown">
+          <button class="lang-option active" data-lang="ru">Русский</button>
+          <button class="lang-option" data-lang="kz">Қазақша</button>
+          <button class="lang-option" data-lang="en">English</button>
+        </div>
+      </div>
+      <a href="#contact" class="btn btn-primary nav-cta">Бесплатный замер</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="container hero-inner">
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="6" fill="#c9963b"/></svg>
+      50+ завершённых объектов в Алматы
+    </div>
+    <h1>Ремонт квартир<br>в Алматы <span>под ключ</span></h1>
+    <p class="hero-sub">От дизайн-проекта до чистовой уборки. Фиксированная цена. Гарантия 2 года.</p>
+    <div class="hero-actions">
+      <a href="#calculator" class="btn btn-primary btn-lg">Рассчитать стоимость</a>
+      <a href="https://wa.me/77001234567" target="_blank" class="btn btn-outline btn-lg" style="color:#fff;border-color:rgba(255,255,255,0.4)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.556 4.118 1.528 5.845L.057 23.885l6.204-1.63A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.77 9.77 0 01-5.01-1.381l-.36-.213-3.683.968.985-3.596-.235-.371A9.78 9.78 0 012.182 12c0-5.41 4.408-9.818 9.818-9.818 5.41 0 9.818 4.408 9.818 9.818 0 5.41-4.408 9.818-9.818 9.818z"/></svg>
+        Написать в WhatsApp
+      </a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-badge">
+        <div class="trust-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9963b" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        Гарантия 2 года
+      </div>
+      <div class="trust-badge">
+        <div class="trust-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9963b" stroke-width="2.5"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        </div>
+        Фиксированная цена
+      </div>
+      <div class="trust-badge">
+        <div class="trust-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c9963b" stroke-width="2.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87m-4-12a4 4 0 010 7.75"/></svg>
+        </div>
+        50+ объектов
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN POINTS -->
+<section class="section section--gray" id="why-us">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-title">Почему выбирают нас</div>
+      <p class="section-subtitle">Мы решаем главные страхи клиентов до того, как они возникают</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <div class="pain-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9963b" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M7 15h.01M11 15h4"/></svg>
+        </div>
+        <div class="pain-problem">Проблема</div>
+        <div class="pain-title">Непредсказуемый бюджет</div>
+        <div class="pain-solution-label">Наше решение</div>
+        <div class="pain-solution">Фиксируем стоимость в договоре. Ни тенге сверху — даже если выросли цены на материалы.</div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9963b" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="pain-problem">Проблема</div>
+        <div class="pain-title">Затянутые сроки</div>
+        <div class="pain-solution-label">Наше решение</div>
+        <div class="pain-solution">Сроки прописаны в договоре. Штраф за каждый день просрочки — деньгами, не обещаниями.</div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9963b" stroke-width="2"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14.5c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.83 8 21v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg>
+        </div>
+        <div class="pain-problem">Проблема</div>
+        <div class="pain-title">Некачественные материалы</div>
+        <div class="pain-solution-label">Наше решение</div>
+        <div class="pain-solution">Закупаем только сертифицированные материалы от проверенных поставщиков. Показываем чеки.</div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9963b" stroke-width="2"><path d="M15 10l-4 4-4-4"/><path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0z"/></svg>
+        </div>
+        <div class="pain-problem">Проблема</div>
+        <div class="pain-title">Нет контроля за ходом работ</div>
+        <div class="pain-solution-label">Наше решение</div>
+        <div class="pain-solution">Ежедневные фото-отчёты в WhatsApp. Доступ на объект 24/7 — приходите когда хотите.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="section" id="packages">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-title">Пакеты ремонта</div>
+      <p class="section-subtitle">Прозрачная цена за квадратный метр. Без скрытых доплат.</p>
+    </div>
+    <div class="packages-grid">
+      <div class="package-card reveal">
+        <div class="package-name">Стандарт</div>
+        <div class="package-price">90 000 ₸<span>/м²</span></div>
+        <div class="package-duration">Сроки: 45–60 дней</div>
+        <ul class="package-features">
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Демонтаж и вывоз мусора</li>
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Электрика и розетки</li>
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Сантехника</li>
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Стяжка пола и штукатурка</li>
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Обои или покраска</li>
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Ламинат в комнатах</li>
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Натяжной потолок</li>
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Плитка в ванной</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline btn-full">Выбрать пакет</a>
+      </div>
+      <div class="package-card featured reveal">
+        <div class="package-badge">Популярный выбор</div>
+        <div class="package-name">Комфорт</div>
+        <div class="package-price">110 000 ₸<span>/м²</span></div>
+        <div class="package-duration">Сроки: 50–70 дней</div>
+        <ul class="package-features">
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Всё из пакета Стандарт</li>
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Дизайн-проект квартиры</li>
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Тёплый пол в ванной</li>
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Керамогранит</li>
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Улучшенная фурнитура</li>
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Декоративные элементы</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary btn-full">Выбрать пакет</a>
+      </div>
+      <div class="package-card reveal">
+        <div class="package-name">Комфорт+</div>
+        <div class="package-price">130 000 ₸<span>/м²</span></div>
+        <div class="package-duration">Сроки: 60–80 дней</div>
+        <ul class="package-features">
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Всё из пакета Комфорт</li>
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>3D визуализация</li>
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Авторский надзор</li>
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Тёплый пол везде</li>
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Люстры и бра в комплекте</li>
+          <li><div class="check-icon"><svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Европейские материалы</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline btn-full">Выбрать пакет</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="section section--gray" id="calculator">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center;max-width:100%">
+      <div class="section-title">Рассчитайте стоимость</div>
+      <p class="section-subtitle" style="margin:0 auto">Предварительный расчёт за 30 секунд</p>
+    </div>
+    <div class="calc-wrap reveal">
+      <div class="calc-row">
+        <div class="calc-label">Площадь квартиры <span id="areaVal">75 м²</span></div>
+        <input type="range" id="areaSlider" min="30" max="150" value="75" step="1">
+      </div>
+      <div class="calc-row">
+        <div class="calc-label" style="justify-content:flex-start;margin-bottom:12px">Пакет ремонта</div>
+        <div class="calc-btns">
+          <button class="calc-btn active" data-pkg="standart" data-price="90000">Стандарт</button>
+          <button class="calc-btn" data-pkg="comfort" data-price="110000">Комфорт</button>
+          <button class="calc-btn" data-pkg="comfortplus" data-price="130000">Комфорт+</button>
+        </div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-label" style="justify-content:flex-start;margin-bottom:12px">Тип жилья</div>
+        <div class="calc-toggle">
+          <button class="calc-toggle-btn active" data-type="new">Новостройка</button>
+          <button class="calc-toggle-btn" data-type="old">Вторичка (+10%)</button>
+        </div>
+      </div>
+      <div class="calc-result">
+        <div class="calc-result-label">Предварительная стоимость</div>
+        <div class="calc-result-price" id="calcPrice">6 750 000 – 7 500 000 ₸</div>
+        <div class="calc-result-note">Точная цена после бесплатного замера</div>
+        <a href="#contact" class="btn btn-primary btn-lg" style="margin:0 auto">Получить точный расчёт</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-title">Как мы работаем</div>
+      <p class="section-subtitle">Понятный процесс без сюрпризов</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <div class="step-num">
+          <div class="step-num-inner">1</div>
+          <div class="step-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          </div>
+        </div>
+        <h4>Бесплатный замер</h4>
+        <p>Приезжаем в удобное время, измеряем и консультируем</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">
+          <div class="step-num-inner">2</div>
+          <div class="step-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M8 8h8M8 16h5"/></svg>
+          </div>
+        </div>
+        <h4>Дизайн-проект</h4>
+        <p>Разрабатываем планировку и визуализацию (в Комфорт и Комфорт+)</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">
+          <div class="step-num-inner">3</div>
+          <div class="step-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          </div>
+        </div>
+        <h4>Смета и договор</h4>
+        <p>Фиксируем цену, сроки и условия — всё письменно</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">
+          <div class="step-num-inner">4</div>
+          <div class="step-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          </div>
+        </div>
+        <h4>Закупка материалов</h4>
+        <p>Покупаем сертифицированные материалы, предоставляем чеки</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">
+          <div class="step-num-inner">5</div>
+          <div class="step-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+          </div>
+        </div>
+        <h4>Ремонтные работы</h4>
+        <p>Ежедневные фото-отчёты и доступ на объект в любое время</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">
+          <div class="step-num-inner">6</div>
+          <div class="step-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+          </div>
+        </div>
+        <h4>Сдача объекта</h4>
+        <p>Финальная уборка, сдача документов и гарантийный акт</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section section--gray" id="gallery">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-title">Наши работы</div>
+      <p class="section-subtitle">Фотографии реальных объектов в Алматы</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-card reveal">
+        <div class="gallery-pair">
+          <div class="gallery-side gallery-before">
+            <div class="gallery-tag">До</div>
+            <span>Черновой вариант</span>
+          </div>
+          <div class="gallery-side gallery-after">
+            <div class="gallery-tag">После</div>
+            <span>Комфорт+ готово</span>
+          </div>
+        </div>
+        <div class="gallery-meta">
+          <strong>3-комнатная, 85 м²</strong><br>
+          <span>Бостандыкский р-н · Комфорт+ · 130 дней</span>
+        </div>
+      </div>
+      <div class="gallery-card reveal">
+        <div class="gallery-pair">
+          <div class="gallery-side gallery-before">
+            <div class="gallery-tag">До</div>
+            <span>Вторичка, 1998 г.</span>
+          </div>
+          <div class="gallery-side gallery-after">
+            <div class="gallery-tag">После</div>
+            <span>Комфорт готово</span>
+          </div>
+        </div>
+        <div class="gallery-meta">
+          <strong>2-комнатная, 62 м²</strong><br>
+          <span>Медеуский р-н · Комфорт · 58 дней</span>
+        </div>
+      </div>
+      <div class="gallery-card reveal">
+        <div class="gallery-pair">
+          <div class="gallery-side gallery-before">
+            <div class="gallery-tag">До</div>
+            <span>Новостройка, черновой</span>
+          </div>
+          <div class="gallery-side gallery-after">
+            <div class="gallery-tag">После</div>
+            <span>Стандарт готово</span>
+          </div>
+        </div>
+        <div class="gallery-meta">
+          <strong>1-комнатная, 45 м²</strong><br>
+          <span>Алмалинский р-н · Стандарт · 48 дней</span>
+        </div>
+      </div>
+      <div class="gallery-card reveal">
+        <div class="gallery-pair">
+          <div class="gallery-side gallery-before">
+            <div class="gallery-tag">До</div>
+            <span>Старый ремонт</span>
+          </div>
+          <div class="gallery-side gallery-after">
+            <div class="gallery-tag">После</div>
+            <span>Комфорт+ готово</span>
+          </div>
+        </div>
+        <div class="gallery-meta">
+          <strong>4-комнатная, 120 м²</strong><br>
+          <span>Ауэзовский р-н · Комфорт+ · 75 дней</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-title">Отзывы клиентов</div>
+      <p class="section-subtitle">Реальные люди, реальные квартиры</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
+        <div class="review-text">"Боялась, что ремонт выйдет дороже. Но цена в договоре и итог совпали до тенге. Сдали на 3 дня раньше срока — я в шоке. Рекомендую всем знакомым."</div>
+        <div class="review-author">
+          <div class="review-avatar">А</div>
+          <div>
+            <div class="review-name">Айгерим С.</div>
+            <div class="review-info">Бостандыкский р-н · 3-комн., 78 м² · Комфорт</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
+        <div class="review-text">"Ежедневные фото очень удобны — я работаю и всё вижу. Бригада аккуратная, не оставляли мусор. Плитка в ванной легла идеально. Всё отлично!"</div>
+        <div class="review-author">
+          <div class="review-avatar">М</div>
+          <div>
+            <div class="review-name">Марат Д.</div>
+            <div class="review-info">Медеуский р-н · 2-комн., 65 м² · Стандарт</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
+        <div class="review-text">"Делали комфорт+ в новостройке. 3D-проект помог понять как будет выглядеть — так и получилось. Тёплый пол везде это огонь! Спасибо команде."</div>
+        <div class="review-author">
+          <div class="review-avatar">Д</div>
+          <div>
+            <div class="review-name">Динара и Олег</div>
+            <div class="review-info">Алмалинский р-н · 4-комн., 115 м² · Комфорт+</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
+        <div class="review-text">"Вторичку делали. Думал будут проблемы, но ребята профессионально всё вскрыли и переделали. Старая проводка заменена, сроки выдержаны. Доволен."</div>
+        <div class="review-author">
+          <div class="review-avatar">Е</div>
+          <div>
+            <div class="review-name">Ерлан К.</div>
+            <div class="review-info">Ауэзовский р-н · 2-комн., 55 м² · Комфорт</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
+        <div class="review-text">"Пришли по рекламе из Instagram. Сначала скептически — но менеджер всё объяснил, договор честный. Итог превзошёл ожидания. Рекомендую смело."</div>
+        <div class="review-author">
+          <div class="review-avatar">С</div>
+          <div>
+            <div class="review-name">Сания М.</div>
+            <div class="review-info">Бостандыкский р-н · 1-комн., 42 м² · Стандарт</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars"><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span><span class="star">&#9733;</span></div>
+        <div class="review-text">"Четыре комнаты, 120 квадратов. Большой объём, но справились без нареканий. Особенно понравился дизайн-проект — архитектор знает дело. Буду советовать."</div>
+        <div class="review-author">
+          <div class="review-avatar">Б</div>
+          <div>
+            <div class="review-name">Баглан Т.</div>
+            <div class="review-info">Медеуский р-н · 4-комн., 120 м² · Комфорт+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEES -->
+<section class="section" style="background:linear-gradient(135deg,#0f2340,#1a365d)" id="guarantees">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center">
+      <div class="section-title" style="color:#fff">Наши гарантии</div>
+      <p class="section-subtitle" style="color:rgba(255,255,255,0.65);margin:0 auto">Всё зафиксировано в договоре</p>
+    </div>
+    <div class="guarantees-grid">
+      <div class="guarantee-card reveal">
+        <div class="guarantee-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9963b" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Гарантия на работы — 2 года</h3>
+        <p>Любые дефекты, возникшие по нашей вине в течение 2 лет — устраняем бесплатно и в кратчайшие сроки.</p>
+      </div>
+      <div class="guarantee-card reveal">
+        <div class="guarantee-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9963b" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        </div>
+        <h3>Фиксированная цена</h3>
+        <p>Цена из сметы — это итоговая цена. Ни тенге сверху, даже если подорожали материалы или появился дополнительный объём работ.</p>
+      </div>
+      <div class="guarantee-card reveal">
+        <div class="guarantee-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c9963b" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3>Сроки в договоре</h3>
+        <p>За каждый день просрочки мы платим штраф — прописано в договоре. Наши сроки реальные, а не "примерные".</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section--gray" id="faq">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center;max-width:100%">
+      <div class="section-title">Часто задаваемые вопросы</div>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          Как рассчитывается итоговая цена?
+          <span class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a365d" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Цена рассчитывается по формуле: площадь квартиры × стоимость пакета. Для вторичного жилья добавляется 10% на демонтаж и подготовительные работы. После бесплатного замера мы составляем детальную смету и фиксируем итоговую сумму в договоре.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          Что входит в "ремонт под ключ"?
+          <span class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a365d" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Ремонт под ключ включает весь цикл работ: демонтаж, черновые работы (стяжка, штукатурка), разводка электрики и сантехники, чистовая отделка (обои/покраска, напольные покрытия, потолки), установка плитки, а также финальная уборка. Вы заезжаете с вещами — и всё готово.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          Можно ли выбрать материалы самому?
+          <span class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a365d" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Да, вы можете выбрать отделочные материалы самостоятельно или совместно с нашим дизайнером. Мы работаем с проверенными поставщиками и можем предложить хорошие цены. Все материалы — только сертифицированные, с сохранёнными чеками.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          Как осуществляется контроль за ходом работ?
+          <span class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a365d" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Каждый день прораб отправляет вам фото-отчёт в WhatsApp с описанием выполненных работ. У вас есть доступ на объект в любое время. В пакете Комфорт+ предусмотрен авторский надзор от дизайнера.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          Работаете ли вы в новостройках без отделки?
+          <span class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a365d" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Да, мы специализируемся именно на новостройках с черновой отделкой. Это наш основной профиль. Также делаем капитальный ремонт вторичного жилья. В каждом случае адаптируем смету под реальное состояние объекта.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          Каков порядок оплаты?
+          <span class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a365d" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Оплата поэтапная: 30% аванс при подписании договора, 40% после завершения черновых работ, оставшиеся 30% — при сдаче объекта. Никаких предоплат за все работы сразу. Каждый этап закрывается актом выполненных работ.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          Можно ли жить в квартире во время ремонта?
+          <span class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a365d" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Во время капитального ремонта проживание крайне неудобно и небезопасно из-за пыли, шума и работ с электрикой. Мы рекомендуем временно переехать к родственникам или снять жильё. Стараемся ускорить процесс, чтобы вы вернулись в срок.</div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          Что происходит если что-то пойдёт не так?
+          <span class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a365d" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Все риски прописаны в договоре. Если обнаружен брак в работе — устраняем за наш счёт. Гарантия 2 года распространяется на все виды работ. У вас есть прямой контакт с руководителем компании — любой вопрос решается оперативно.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact" style="background:linear-gradient(135deg,#1a365d,#1e4080)">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <h2>Бесплатный замер<br>и расчёт за 24 часа</h2>
+        <p>Оставьте заявку — перезвоним в течение 15 минут, ответим на все вопросы и согласуем удобное время замера.</p>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9963b" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.72A2 2 0 012.18 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.14a16 16 0 006.29 6.29l1.41-1.41a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <strong>+7 (700) 123-45-67</strong>
+            Звонки и WhatsApp, с 9:00 до 21:00
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9963b" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <strong>г. Алматы</strong>
+            Работаем по всему городу
+          </div>
+        </div>
+        <a href="https://wa.me/77001234567?text=Здравствуйте!%20Хочу%20узнать%20стоимость%20ремонта." target="_blank" class="whatsapp-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.556 4.118 1.528 5.845L.057 23.885l6.204-1.63A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.77 9.77 0 01-5.01-1.381l-.36-.213-3.683.968.985-3.596-.235-.371A9.78 9.78 0 012.182 12c0-5.41 4.408-9.818 9.818-9.818 5.41 0 9.818 4.408 9.818 9.818 0 5.41-4.408 9.818-9.818 9.818z"/></svg>
+          Написать в WhatsApp
+        </a>
+      </div>
+      <div class="reveal">
+        <div class="contact-form" id="contactForm">
+          <div class="form-title">Оставить заявку</div>
+          <div class="form-sub">Бесплатный замер и расчёт без обязательств</div>
+          <form id="mainForm" novalidate>
+            <div class="form-group">
+              <label for="fname">Ваше имя</label>
+              <input type="text" id="fname" name="name" placeholder="Айгерим" required>
+            </div>
+            <div class="form-group">
+              <label for="fphone">Телефон</label>
+              <input type="tel" id="fphone" name="phone" placeholder="+7 (___) ___-__-__" required>
+            </div>
+            <div class="form-group">
+              <label for="farea">Площадь квартиры (м²)</label>
+              <input type="number" id="farea" name="area" placeholder="75" min="20" max="300">
+            </div>
+            <div class="form-group">
+              <label for="fpkg">Пакет ремонта</label>
+              <select id="fpkg" name="package">
+                <option value="">Не выбрано</option>
+                <option>Стандарт — 90 000 ₸/м²</option>
+                <option>Комфорт — 110 000 ₸/м²</option>
+                <option>Комфорт+ — 130 000 ₸/м²</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full btn-lg">Получить бесплатный расчёт</button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <h4>Заявка принята!</h4>
+            <p>Мы свяжемся с вами в течение 15 минут. Приготовьтесь — скоро начнём ваш ремонт мечты.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">Remont<span>Pro</span><br><p>Ремонт квартир в Алматы под ключ. Гарантия качества.</p></div>
+      </div>
+      <div>
+        <div class="footer-links" style="flex-direction:column;gap:10px;margin-bottom:20px">
+          <a href="#why-us">Почему мы</a>
+          <a href="#packages">Пакеты</a>
+          <a href="#calculator">Калькулятор</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#contact">Контакты</a>
+        </div>
+        <div class="footer-links" style="flex-direction:column;gap:6px">
+          <a href="tel:+77001234567" style="color:rgba(255,255,255,0.8)">+7 (700) 123-45-67</a>
+          <span style="color:rgba(255,255,255,0.4);font-size:0.8rem">г. Алматы, пр. Достык, 123</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:0.8rem;color:rgba(255,255,255,0.5);margin-bottom:14px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em">Мы в соцсетях</div>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="#fff"/></svg>
+          </a>
+          <a href="https://wa.me/77001234567" target="_blank" class="social-btn" aria-label="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.125.556 4.118 1.528 5.845L.057 23.885l6.204-1.63A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.77 9.77 0 01-5.01-1.381l-.36-.213-3.683.968.985-3.596-.235-.371A9.78 9.78 0 012.182 12c0-5.41 4.408-9.818 9.818-9.818 5.41 0 9.818 4.408 9.818 9.818 0 5.41-4.408 9.818-9.818 9.818z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 RemontPro Алматы. Все права защищены.</div>
+  </div>
+</footer>
+
+<!-- STICKY CTA (mobile) -->
+<div class="sticky-cta">
+  <a href="tel:+77001234567" class="btn btn-outline">Позвонить</a>
+  <a href="https://wa.me/77001234567" target="_blank" class="btn btn-primary">WhatsApp</a>
+</div>
+
+<script>
+// LANG DROPDOWN
+const langWrap = document.getElementById('langWrap');
+const langBtn = document.getElementById('langBtn');
+langBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  langWrap.classList.toggle('open');
+});
+document.addEventListener('click', () => langWrap.classList.remove('open'));
+document.querySelectorAll('.lang-option').forEach(opt => {
+  opt.addEventListener('click', () => {
+    document.querySelectorAll('.lang-option').forEach(o => o.classList.remove('active'));
+    opt.classList.add('active');
+    langBtn.childNodes[0].textContent = opt.dataset.lang.toUpperCase() + ' ';
+    langWrap.classList.remove('open');
+  });
+});
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 4) * 0.08 + 's';
+  observer.observe(el);
+});
+
+// CALCULATOR
+const areaSlider = document.getElementById('areaSlider');
+const areaVal = document.getElementById('areaVal');
+const calcPrice = document.getElementById('calcPrice');
+let selectedPrice = 90000;
+let selectedType = 'new';
+
+function updateSliderTrack() {
+  const pct = ((areaSlider.value - areaSlider.min) / (areaSlider.max - areaSlider.min)) * 100;
+  areaSlider.style.setProperty('--pct', pct + '%');
+}
+
+function calcResult() {
+  const area = parseInt(areaSlider.value);
+  const multiplier = selectedType === 'old' ? 1.1 : 1;
+  const base = area * selectedPrice * multiplier;
+  const low = Math.round(base * 0.95);
+  const high = Math.round(base * 1.05);
+  const fmt = n => n.toLocaleString('ru-RU');
+  calcPrice.textContent = fmt(low) + ' – ' + fmt(high) + ' ₸';
+}
+
+areaSlider.addEventListener('input', () => {
+  areaVal.textContent = areaSlider.value + ' м²';
+  updateSliderTrack();
+  calcResult();
+});
+
+document.querySelectorAll('.calc-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.calc-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedPrice = parseInt(btn.dataset.price);
+    calcResult();
+  });
+});
+
+document.querySelectorAll('.calc-toggle-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.calc-toggle-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedType = btn.dataset.type;
+    calcResult();
+  });
+});
+
+updateSliderTrack();
+calcResult();
+
+// FAQ ACCORDION
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-answer').style.maxHeight = '0';
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+  });
+});
+
+// FORM SUBMIT
+document.getElementById('mainForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('fphone').value.trim();
+  if (!name || !phone) {
+    alert('Пожалуйста, заполните имя и телефон.');
+    return;
+  }
+  this.style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+});
+
+// PHONE INPUT FORMAT
+const phoneInput = document.getElementById('fphone');
+phoneInput.addEventListener('input', function() {
+  let v = this.value.replace(/\D/g, '');
+  if (v.startsWith('8')) v = '7' + v.slice(1);
+  if (v.startsWith('7') && v.length > 1) {
+    let r = '+7';
+    if (v.length > 1) r += ' (' + v.slice(1, 4);
+    if (v.length >= 4) r += ') ' + v.slice(4, 7);
+    if (v.length >= 7) r += '-' + v.slice(7, 9);
+    if (v.length >= 9) r += '-' + v.slice(9, 11);
+    this.value = r;
+  }
+});
+
+// SMOOTH SCROLL for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const id = this.getAttribute('href');
+    if (id === '#') return;
+    const target = document.querySelector(id);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
